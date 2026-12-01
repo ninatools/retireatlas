@@ -136,11 +136,12 @@ function calc(e){
    else{
      if(!Number.isFinite(extra)||extra<0||extra>1000){error.textContent='Additional Section 40 savings must be between THB 0 and THB 1,000 per month.';error.style.display='block';return;}
      benefitType='Estimated old-age lump sum';
-     if(retire>=60&&$('ceased').value==='yes'){
+     if(retire>=60&&$('s40Ceased').value==='yes'){
+       const monthlyBase=(option==='2'?50:150)+extra;
+       const monthlyRate=Math.pow(1+rate,1/12)-1;
+       const accumulation=Math.abs(monthlyRate)<1e-10?totalMonths:(Math.pow(1+monthlyRate,totalMonths)-1)/monthlyRate;
        const base=(option==='2'?50:150)*totalMonths;
-       const addFV=extra===0?0:extra*(Math.pow(1+Math.max(-.99,rate)/12,totalMonths)-1)/(Math.max(-.99,rate)/12||1);
-       const assumedReturnFactor=Math.pow(1+Math.max(-.99,rate),Math.max(0,totalMonths/12)/2);
-       benefit=(base+addFV)*assumedReturnFactor;
+       benefit=monthlyBase*accumulation;
        if(option==='3'&&totalMonths>=180)benefit+=10000;
        notes.push('Illustrative base old-age amount: '+money(base)+'.');
        notes.push('Additional savings and assumed return are estimates, not the SSO credited-return calculation.');
