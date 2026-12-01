@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate Thai Social Security old-age pension under Sections 33 and 39, Section 40 old-age benefits, and personal retirement savings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://myretireatlas.com/thailand-retirement-calculator/">
+<meta name="theme-color" content="#142b49">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RetireAtlas">
+<meta property="og:title" content="Thailand Retirement Calculator: Social Security & Savings | RetireAtlas">
+<meta property="og:description" content="Estimate Thai Social Security old-age benefits and personal retirement savings with clearly stated assumptions.">
+<meta property="og:url" content="https://myretireatlas.com/thailand-retirement-calculator/">
+<title>Thailand Retirement Calculator: Social Security & Savings | RetireAtlas</title>
+<style>
+:root{--navy:#142b49;--teal:#087f72;--blue:#2563eb;--ink:#17243a;--muted:#637188;--line:#dce5ef;--bg:#f5f7fb;--warning:#fff7e6;--warning-ink:#805500;--danger:#b42318;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:15px 20px}.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none}.brand span{color:#7dd3c7}.nav-note{font-size:.9rem;color:#dbe7f4}
+main{max-width:1180px;margin:26px auto;padding:0 16px 42px}.hero{margin-bottom:20px}.eyebrow{color:var(--teal);font-weight:750;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:6px 0 10px;letter-spacing:-.04em;color:var(--navy)}.hero p{color:var(--muted);max-width:850px;margin:0}
+.notice{background:var(--warning);color:var(--warning-ink);border:1px solid #f0dca8;border-radius:12px;padding:14px 16px;font-size:.9rem;margin:16px 0 20px}
+.layout{display:grid;grid-template-columns:minmax(285px,410px) minmax(0,1fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(20,43,73,.035);min-width:0}
+h2{font-size:1.12rem;color:var(--navy);margin:0 0 14px}h3{font-size:1rem;color:var(--navy);margin:0 0 10px}.section{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.section:last-child{border:0;padding:0;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:.94rem;font-weight:680;margin-bottom:5px;color:#33445e}
+input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}.hint{font-size:.78rem;color:var(--muted);margin:5px 0 0}
+.actions{display:flex;gap:10px;margin-top:18px}button{font:inherit;font-weight:750;border-radius:10px;padding:12px 15px;cursor:pointer}.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);flex:1}.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}button:focus-visible,a:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}
+.error{display:none;background:#fff0ef;color:var(--danger);border:1px solid #f2b8b5;border-radius:10px;padding:11px 12px;margin-top:14px;font-size:.9rem}.results{display:grid;gap:16px}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0;background:#fff}.metric .label{font-size:.82rem;color:var(--muted);font-weight:650}.metric .value{font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:850;color:var(--navy);letter-spacing:-.04em;overflow-wrap:anywhere;margin:5px 0}.metric.primary-metric{background:#e8f5f1;border-color:#b9e1d8}.metric.primary-metric .value{color:var(--teal)}
+.small{font-size:.88rem;color:var(--muted)}.result-list{display:grid;gap:0}.result-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.result-row:last-child{border-bottom:0}.result-row strong{text-align:right;overflow-wrap:anywhere}.status{border-radius:10px;padding:12px 14px;background:#eef5ff;color:#23436d;font-size:.88rem;margin-top:12px}.status.warning{background:var(--warning);color:var(--warning-ink)}
+.sources{margin-top:22px}.sources ul{padding-left:20px}.sources li{margin:7px 0}.sources a{color:var(--blue);font-weight:650}.disclaimer{font-size:.82rem;color:var(--muted);margin:14px 0 0}.footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;color:var(--muted);font-size:.85rem}.footer a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:1100px),(max-width:1400px) and (pointer:coarse){.layout{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.results>.card:first-child{grid-column:1/-1}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.results{grid-template-columns:1fr}.results>.card:first-child{grid-column:auto}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{margin:18px auto;padding:0 12px 30px}.card{padding:16px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.summary-grid{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric .value{font-size:1.2rem}.nav-note{font-size:.78rem;text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="../">Retire<span>Atlas</span></a><a class="nav-note" href="../#calculators">All retirement calculators</a></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Free retirement planning tool · 2026 legal reference</div><h1>Thailand Retirement Calculator</h1><p>Estimate Thai Social Security old-age benefits under Sections 33, 39 or 40, together with your personal retirement savings. All results are shown in Thai baht (THB).</p></section>
+<div class="notice"><strong>Planning estimate only.</strong> This educational calculator is not an official Social Security Office (SSO) calculator, benefit statement, legal opinion, tax calculation or financial advice. For Sections 33 and 39, the estimate uses the currently published 60-month final-wage formula. The proposed CARE formula is not treated as law until its Ministerial Regulation is officially published and effective. Section 40 benefits are estimated separately. Confirm your contribution record and entitlement with the SSO.</div>
+<div class="layout">
+<section class="card" aria-labelledby="input-title"><h2 id="input-title">Your retirement plan</h2>
+<form id="calcForm" novalidate>
+<div class="section"><h3>1. Social Security coverage</h3><div class="grid">
+<div class="field full"><label for="scheme">Your insured-person section</label><select id="scheme"><option value="33">Section 33 — employee</option><option value="39">Section 39 — voluntary continuation</option><option value="40">Section 40 — self-employed</option></select></div>
+<div class="field"><label for="age">Your age now</label><input id="age" type="number" min="18" max="100" value="48"></div>
+<div class="field"><label for="retireAge">Planned benefit age</label><input id="retireAge" type="number" min="40" max="100" value="60"></div>
+<div class="field"><label for="months">Contribution months completed</label><input id="months" type="number" min="0" max="720" step="1" value="177"></div>
+<div class="field"><label for="futureMonths">Additional months you expect to contribute</label><input id="futureMonths" type="number" min="0" max="600" step="1" value="36"></div>
+<div class="field full" id="wageFields"><label for="avgWage">Estimated average pensionable wage for the final 60 months (THB/month)</label><input id="avgWage" type="number" min="0" max="1000000" step="100" value="17500"><p class="hint">Use the actual average from your SSO contribution record if available. For Section 39, the insured wage base is generally THB 4,800. If your final 60 months include both Sections 33 and 39, enter the actual 60-month average rather than assuming one section's wage applies throughout.</p></div>
+<div class="field full" id="ceasedFields"><label for="ceased">Will your insured status have ended when you claim?</label><select id="ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select><p class="hint">For a Section 33/39 old-age pension, the general entitlement conditions include age 55, at least 180 contribution months and termination of insured status.</p></div>
+<div class="field full" id="s40Fields" hidden><label for="s40option">Section 40 contribution option</label><select id="s40option"><option value="1">Option 1 — THB 70/month (no old-age benefit)</option><option value="2">Option 2 — THB 100/month (old-age lump sum)</option><option value="3">Option 3 — THB 300/month (old-age lump sum)</option></select></div>
+<div class="field full" id="s40ExtraField" hidden><label for="s40Extra">Additional voluntary old-age savings (THB/month)</label><input id="s40Extra" type="number" min="0" max="1000" step="10" value="0"><p class="hint">For Section 40 Options 2 and 3, additional savings are subject to SSO rules and limits.</p></div>
+</div></div>
+<div class="section"><h3>2. Personal retirement savings</h3><div class="grid">
+<div class="field"><label for="savings">Current savings and investments (THB)</label><input id="savings" type="number" min="0" max="1000000000" value="500000"></div>
+<div class="field"><label for="monthly">Monthly savings contributions (THB)</label><input id="monthly" type="number" min="0" max="10000000" value="5000"></div>
+<div class="field"><label for="returnRate">Expected annual investment return (%)</label><input id="returnRate" type="number" min="-20" max="30" step="0.1" value="5"></div>
+<div class="field"><label for="inflation">Annual inflation (%)</label><input id="inflation" type="number" min="0" max="20" step="0.1" value="2"></div>
+<div class="field"><label for="goal">Desired monthly retirement income (THB)</label><input id="goal" type="number" min="0" max="10000000" value="30000"></div>
+<div class="field"><label for="lifeAge">Plan through age</label><input id="lifeAge" type="number" min="60" max="110" value="90"><p class="hint">Used to estimate a level monthly withdrawal from personal savings.</p></div>
+</div></div>
+<div class="actions"><button class="primary" type="submit">Calculate my estimate</button><button class="secondary" type="reset" id="resetBtn">Reset</button></div><div class="error" id="error" role="alert"></div>
+</form></section>
+<section class="results" aria-live="polite">
+<div class="card"><h2>Your estimated retirement income</h2><div class="summary-grid">
+<div class="metric primary-metric"><div class="label" id="benefitLabel">Estimated monthly SSO pension</div><div class="value" id="benefitValue">—</div></div>
+<div class="metric"><div class="label">Monthly income from personal savings</div><div class="value" id="drawValue">—</div></div>
+<div class="metric"><div class="label">Total estimated monthly income</div><div class="value" id="totalValue">—</div></div>
+<div class="metric"><div class="label">Monthly surplus / shortfall vs goal</div><div class="value" id="gapValue">—</div></div>
+</div><div class="status" id="status" role="status">Enter your details and calculate to see an estimate.</div></div>
+<div class="card"><h2>Income and savings breakdown</h2><div class="result-list" id="breakdown"><div class="small">Your results will appear here.</div></div><p class="disclaimer">Personal savings withdrawals are modelled as a level monthly withdrawal in today's money over the selected retirement period, assuming no further investment growth after retirement. The tax treatment of pensions and investments is not calculated.</p></div>
+<div class="card"><h2>How the estimate works</h2>
+<p class="small"><strong>Sections 33 and 39:</strong> The currently published SSO formula is 20% of the average wage over the final 60 months used for contributions when at least 180 contribution months have been completed, plus 1.5 percentage points for each complete 12-month period above 180. General entitlement also requires age 55 and termination of insured status. This page does not calculate the old-age lump sum for fewer than 180 months.</p>
+<p class="small"><strong>Section 40:</strong> Option 1 has no old-age benefit. Options 2 and 3 are modelled as an estimated lump sum based on the published monthly old-age benefit amount (THB 50 or THB 150 per contribution month), additional voluntary savings and an assumed return. Option 3 includes the published additional THB 10,000 benefit after at least 180 contribution months. The SSO's actual credited return and your individual record may differ.</p>
+<p class="small"><strong>Personal savings:</strong> Future value is projected using monthly contributions and the annual return assumption. The projected balance is converted to today's baht using the inflation assumption, then spread evenly over the years from retirement age to your plan-through age.</p>
+<p class="small"><strong>CARE:</strong> The proposed CARE method is not used as the current-law result. It requires official implementation details and a complete contribution/wage history. The calculator will be updated when the regulation is published and effective.</p>
+</div>
+</section>
+</div>
+<section class="card sources"><h2>Official sources and important limitations</h2><ul>
+<li><a href="https://www.sso.go.th/wpr/main/service/กองทุนประกันสังคม_detail_detail_1_125_695/235_235" target="_blank" rel="noopener">Social Security Office — old-age pension and gratuity rules (Sections 33/39)</a></li>
+<li><a href="https://www.sso.go.th/wpr/main/video/วีดีโอประชาสัมพันธ์_detail_video-detail_1_24_0/117_117" target="_blank" rel="noopener">Social Security Office — Section 40 Option 3 information</a></li>
+<li><a href="https://info.go.th/citizen-guides/94e56e1e-3bc7-4a35-a31d-c9bac5b08d8d" target="_blank" rel="noopener">Government citizen guide — Section 40 old-age benefit application</a></li>
+<li><a href="https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/de5e520fbe56b575c68bdee94948802f.pdf" target="_blank" rel="noopener">Social Security Office — CARE formula technical document (proposal reference)</a></li>
+<li><a href="https://www.thaigov.go.th/th/news/166391" target="_blank" rel="noopener">Thai Government — Cabinet approval in principle of the CARE draft regulation</a></li>
+</ul>
+<p class="disclaimer">The Section 40 information published by different government channels has used differing English descriptions for Option 3. This estimator follows the SSO citizen-guide description of a lump-sum benefit, not a monthly lifetime pension. Always confirm your current entitlement with the SSO (hotline 1506).</p>
+</section>
+<div class="footer">RetireAtlas · Educational retirement planning tools · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-of-use/">Terms of Use</a></div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const form=$('calcForm'),scheme=$('scheme'),error=$('error');
+const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
+const show=(id,on)=>$(id).hidden=!on;
+function syncFields(){
+ const s=scheme.value,is40=s==='40';
+ show('wageFields',!is40);show('ceasedFields',!is40);show('s40Fields',is40);show('s40ExtraField',is40&&$('s40option').value!=='1');
+ $('retireAge').min=is40?'60':'55';
+ $('retireAge').value=is40?Math.max(60,Number($('retireAge').value)):Math.max(55,Number($('retireAge').value));
+ $('benefitLabel').textContent=is40?'Estimated Section 40 old-age lump sum':'Estimated monthly SSO pension';
+}
+function calc(e){
+ if(e)e.preventDefault();
+ error.style.display='none';
+ const v=id=>Number($(id).value);
+ const age=v('age'),retire=v('retireAge'),life=v('lifeAge'),months=v('months'),future=v('futureMonths');
+ const savings=v('savings'),monthly=v('monthly'),rate=v('returnRate')/100,infl=v('inflation')/100,goal=v('goal');
+ const s=scheme.value, totalMonths=months+future;
+ const required=s==='40'?60:55;
+ const checks=[['Age',age,18,100],['Planned benefit age',retire,required,100],['Contribution months completed',months,0,720],['Additional contribution months',future,0,600],['Plan-through age',life,60,110],['Current savings',savings,0,1e9],['Monthly savings',monthly,0,1e7],['Annual return',v('returnRate'),-20,30],['Inflation',v('inflation'),0,20],['Monthly income goal',goal,0,1e7]];
+ for(const [name,n,min,max] of checks){if(!Number.isFinite(n)||n<min||n>max){error.textContent=name+' must be between '+min+' and '+max+'.';error.style.display='block';return;}}
+ if(retire<=age){error.textContent='Planned benefit age must be later than your current age.';error.style.display='block';return;}
+ if(life<=retire){error.textContent='Plan-through age must be later than your planned benefit age.';error.style.display='block';return;}
+ let benefit=0,benefitType='Monthly pension',notes=[];
+ if(s==='33'||s==='39'){
+   const wage=v('avgWage');
+   if(!Number.isFinite(wage)||wage<0||wage>1e6){error.textContent='Enter a valid final 60-month average pensionable wage.';error.style.display='block';return;}
+   const entitled=retire>=55&&totalMonths>=180&&$('ceased').value==='yes';
+   if(entitled){
+     const extraYears=Math.floor((totalMonths-180)/12);
+     const pensionRate=20+1.5*extraYears;
+     benefit=wage*pensionRate/100;
+     notes.push('Pension rate: '+pensionRate.toFixed(1)+'% ('+totalMonths+' projected contribution months).');
+     notes.push('Final 60-month average wage used: '+money(wage)+'.');
+   }else{
+     notes.push('The general monthly-pension conditions are not all met in this scenario: age 55 or older, at least 180 contribution months, and terminated insured status.');
+     notes.push('A possible old-age lump sum for fewer than 180 months is not estimated because the exact contribution and credited-return record is required.');
+   }
+ }else{
+   const option=$('s40option').value;
+   const extra=v('s40Extra');
+   if(option==='1'){benefit=0;benefitType='No Section 40 old-age benefit';notes.push('Section 40 Option 1 does not include an old-age benefit.');}
+   else{
+     if(!Number.isFinite(extra)||extra<0||extra>1000){error.textContent='Additional Section 40 savings must be between THB 0 and THB 1,000 per month.';error.style.display='block';return;}
+     benefitType='Estimated old-age lump sum';
+     if(retire>=60&&$('ceased').value==='yes'){
+       const base=(option==='2'?50:150)*totalMonths;
+       const addFV=extra===0?0:extra*(Math.pow(1+Math.max(-.99,rate)/12,totalMonths)-1)/(Math.max(-.99,rate)/12||1);
+       const assumedReturnFactor=Math.pow(1+Math.max(-.99,rate),Math.max(0,totalMonths/12)/2);
+       benefit=(base+addFV)*assumedReturnFactor;
+       if(option==='3'&&totalMonths>=180)benefit+=10000;
+       notes.push('Illustrative base old-age amount: '+money(base)+'.');
+       notes.push('Additional savings and assumed return are estimates, not the SSO credited-return calculation.');
+       if(option==='3')notes.push(totalMonths>=180?'Includes the published THB 10,000 additional benefit for 180 or more contribution months.':'The additional THB 10,000 Option 3 benefit is not included because 180 months have not been reached.');
+     }else{
+       benefit=0;notes.push('Section 40 old-age benefit generally requires age 60 and ending Section 40 insured status.');
+     }
+   }
+ }
+ const years=retire-age, n=years*12, rm=Math.pow(1+rate,1/12)-1;
+ let fv;
+ if(Math.abs(rm)<1e-10)fv=savings+monthly*n;
+ else fv=savings*Math.pow(1+rm,n)+monthly*(Math.pow(1+rm,n)-1)/rm;
+ const realSavings=fv/Math.pow(1+infl,years);
+ const retirementYears=life-retire, draw=realSavings/(retirementYears*12);
+ const monthlyBenefit=s==='40'?0:benefit;
+ const total=monthlyBenefit+draw;
+ const gap=total-goal;
+ $('benefitValue').textContent=s==='40'?money(benefit):money(monthlyBenefit)+'/mo';
+ $('drawValue').textContent=money(draw)+'/mo';
+ $('totalValue').textContent=money(total)+'/mo';
+ $('gapValue').textContent=(gap>=0?'+':'−')+money(Math.abs(gap))+'/mo';
+ const rows=[
+ ['Coverage',s==='33'?'Section 33':s==='39'?'Section 39':'Section 40'],
+ ['Projected contribution months',totalMonths.toLocaleString('en-US')],
+ [benefitType,money(benefit)],
+ ['Projected personal savings at retirement (today’s THB)',money(realSavings)],
+ ['Estimated personal-savings withdrawal',money(draw)+'/month'],
+ ['Desired monthly retirement income',money(goal)+'/month']
+ ];
+ $('breakdown').innerHTML=rows.map(([a,b])=>'<div class="result-row"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+notes.map(t=>'<p class="small">'+t+'</p>').join('');
+ $('status').className='status'+(gap<0?' warning':'');
+ $('status').textContent=gap>=0?'Your estimated monthly income is at or above your stated goal. This is an educational projection, not a guaranteed benefit.':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing.';
+}
+scheme.addEventListener('change',syncFields);
+$('s40option').addEventListener('change',()=>show('s40ExtraField',scheme.value==='40'&&$('s40option').value!=='1'));
+form.addEventListener('submit',calc);
+form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';},0));
+syncFields();
+})();
+</script>
+</body></html>
