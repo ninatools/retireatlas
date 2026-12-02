@@ -1,0 +1,51 @@
+name: Switzerland calculator browser tests
+
+on:
+  push:
+    branches:
+      - 'feature/switzerland-retirement-calculator'
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - 'switzerland-retirement-calculator/**'
+      - 'tests/switzerland-calculator.spec.cjs'
+      - '.github/workflows/switzerland-calculator-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Start local preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/retireatlas-http.log 2>&1 &
+          echo $! > /tmp/retireatlas-http.pid
+          for i in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4173/switzerland-retirement-calculator/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/retireatlas-http.log
+          exit 1
+      - name: Run browser tests
+        run: node tests/switzerland-calculator.spec.cjs
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: switzerland-test-diagnostics
+          path: switzerland-test-failure.txt
+          if-no-files-found: ignore
