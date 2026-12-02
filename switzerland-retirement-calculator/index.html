@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate Swiss retirement income from AHV/OASI, occupational pension Pillar 2 and private Pillar 3 savings. Explore transparent assumptions for 2026.">
+<meta name="theme-color" content="#142b49">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://myretireatlas.com/switzerland-retirement-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RetireAtlas">
+<meta property="og:title" content="Switzerland Retirement Calculator | RetireAtlas">
+<meta property="og:description" content="Estimate Swiss retirement income from AHV/OASI, Pillar 2 and private retirement savings with transparent assumptions.">
+<meta property="og:url" content="https://myretireatlas.com/switzerland-retirement-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Switzerland Retirement Calculator | RetireAtlas">
+<meta name="twitter:description" content="Estimate Swiss retirement income from AHV/OASI, Pillar 2 and private retirement savings with transparent assumptions.">
+<title>Switzerland Retirement Calculator | RetireAtlas</title>
+<style>
+:root{--navy:#142b49;--teal:#397e75;--ink:#1d2b45;--muted:#667389;--line:#dce4ed;--bg:#f4f6fa;--purple:#6d5ce7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Arial,Helvetica,sans-serif}.nav{background:var(--navy);color:#fff;padding:22px max(24px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-weight:800;font-size:25px}.brand span{color:#a7d8d0}.nav a{color:#fff}.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 64px}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:2px;text-transform:uppercase}.intro h1{font-size:clamp(34px,6vw,54px);line-height:1.12;margin:12px 0}.intro p{font-size:21px;color:var(--muted);max-width:850px}.notice{background:#fff7e8;border:1px solid #ecd7a5;border-radius:18px;padding:20px 24px;color:#6b5429;margin:26px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 3px 14px #142b490a}.panel h2{margin:0 0 8px;font-size:25px}.panel p.help{margin:0 0 20px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #bcc9d8;border-radius:10px;font:inherit;color:var(--ink);background:#fff}.field small{display:block;color:var(--muted);font-size:14px;margin-top:5px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:13px 20px;font:700 16px Arial;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:#edf0f6;color:var(--navy)}.results{display:none}.results.show{display:block}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.metric{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfcfe}.metric small{display:block;color:var(--muted)}.metric strong{display:block;font-size:25px;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}.table{width:100%;border-collapse:collapse;margin:12px 0}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted)}.foot{font-size:14px;color:var(--muted)}a{color:var(--purple);font-weight:700}@media(max-width:680px){.grid,.cards{grid-template-columns:1fr}.wrap{padding:26px 16px 48px}.panel{padding:20px}.nav{padding:18px 16px}.intro p{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="brand">Retire<span>Atlas</span></div><a href="/switzerland/">← Back to Switzerland</a></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyebrow">Free retirement planning tool · 2026 reference inputs</div>
+<h1>Switzerland Retirement Calculator</h1>
+<p>Estimate your Swiss retirement resources across the three pillars: AHV/OASI state pension, occupational pension (Pillar 2), and private savings (Pillar 3a and 3b). Enter figures from your pension statements wherever possible.</p>
+</section>
+<div class="notice"><strong>Important — planning estimate only.</strong> This independent calculator is not an AHV compensation-office calculation, pension-fund statement, tax calculation or financial advice. AHV depends on your full contribution and income record, including special rules for some birth cohorts, marital status and cross-border situations. Use the monthly AHV estimate supplied by your compensation office rather than treating this tool as an official AHV formula. Pillar 2 benefits depend on your individual fund rules. Investment returns are assumptions, not guarantees.</div>
+<form id="calcForm">
+<section class="panel">
+<h2>Your retirement details</h2><p class="help">Use your current age and the age at which you plan to start drawing retirement benefits.</p>
+<div class="grid">
+<div class="field"><label for="currentAge">Current age</label><input id="currentAge" type="number" min="18" max="69" value="45" required></div>
+<div class="field"><label for="retireAge">Planned retirement age</label><input id="retireAge" type="number" min="63" max="70" value="65" required><small>AHV/OASI can generally start from 63 and be deferred up to 70. Transitional rules may apply.</small></div>
+<div class="field"><label for="ahvYears">AHV contribution years completed</label><input id="ahvYears" type="number" min="0" max="44" value="20" required><small>Enter years credited to your AHV record; do not assume all years of residence count.</small></div>
+<div class="field"><label for="ahvMonthly">Estimated AHV monthly pension at your chosen start age (CHF)</label><input id="ahvMonthly" type="number" min="0" max="3000" step="1" value="1800" required><small>Prefer the official forecast from your compensation office (ESCAL / pension forecast).</small></div>
+</div></section>
+<section class="panel">
+<h2>Pillar 2 — Occupational pension</h2><p class="help">Use the current retirement assets and projected contributions shown on your annual pension certificate.</p>
+<div class="grid">
+<div class="field"><label for="p2Balance">Current Pillar 2 retirement assets (CHF)</label><input id="p2Balance" type="number" min="0" step="100" value="80000"></div>
+<div class="field"><label for="p2Annual">Annual total savings contributions (employee + employer) (CHF)</label><input id="p2Annual" type="number" min="0" step="100" value="6000"><small>Enter the savings portion, not the full risk and administration premium.</small></div>
+<div class="field"><label for="p2Return">Annual interest / growth assumption (%)</label><input id="p2Return" type="number" min="-5" max="12" step="0.1" value="1.25"></div>
+<div class="field"><label for="p2Conversion">Pillar 2 pension conversion rate (%)</label><input id="p2Conversion" type="number" min="0" max="10" step="0.1" value="6.8"><small>6.8% is the statutory minimum conversion rate for the mandatory BVG portion at reference age; your fund may use different rates for extra-mandatory assets.</small></div>
+</div></section>
+<section class="panel">
+<h2>Pillar 3 — Private retirement savings</h2><p class="help">Enter your current balances and expected annual contributions. The 2026 Pillar 3a contribution limits are shown for reference.</p>
+<div class="grid">
+<div class="field"><label for="p3aBalance">Current Pillar 3a balance (CHF)</label><input id="p3aBalance" type="number" min="0" step="100" value="15000"></div>
+<div class="field"><label for="p3aAnnual">Annual Pillar 3a contribution (CHF)</label><input id="p3aAnnual" type="number" min="0" step="1" value="5000"><small>2026 maximum: CHF 7,258 with a Pillar 2 fund; otherwise up to 20% of earned income, capped at CHF 36,288.</small></div>
+<div class="field"><label for="p3aReturn">Pillar 3a annual return assumption (%)</label><input id="p3aReturn" type="number" min="-20" max="20" step="0.1" value="2"></div>
+<div class="field"><label for="p3bBalance">Current Pillar 3b / other savings (CHF)</label><input id="p3bBalance" type="number" min="0" step="100" value="10000"></div>
+<div class="field"><label for="p3bAnnual">Annual Pillar 3b / other savings contribution (CHF)</label><input id="p3bAnnual" type="number" min="0" step="100" value="2000"></div>
+<div class="field"><label for="p3bReturn">Pillar 3b annual return assumption (%)</label><input id="p3bReturn" type="number" min="-20" max="20" step="0.1" value="2"></div>
+</div>
+<div class="actions"><button class="btn primary" type="submit">Calculate my retirement estimate</button><button class="btn secondary" type="reset">Reset</button></div>
+</section>
+</form>
+<section id="results" class="panel results" aria-live="polite">
+<h2>Your estimated retirement picture</h2>
+<div class="cards">
+<div class="metric"><small>Projected Pillar 2 capital</small><strong id="outP2">—</strong></div>
+<div class="metric"><small>Projected Pillar 3 capital</small><strong id="outP3">—</strong></div>
+<div class="metric"><small>Total projected capital</small><strong id="outCapital">—</strong></div>
+</div>
+<table class="table"><tbody>
+<tr><th>AHV/OASI monthly estimate</th><td id="outAhv">—</td></tr>
+<tr><th>AHV/OASI annual estimate (13 payments)</th><td id="outAhvAnnual">—</td></tr>
+<tr><th>Pillar 2 estimated annual pension</th><td id="outP2Annual">—</td></tr>
+<tr><th>Pillar 2 estimated monthly pension</th><td id="outP2Monthly">—</td></tr>
+<tr><th>Combined estimated monthly pension income (AHV + Pillar 2)</th><td id="outCombined">—</td></tr>
+<tr><th>Combined annual pension income (AHV 13 payments + Pillar 2 12 payments)</th><td id="outCombinedAnnual">—</td></tr>
+</tbody></table>
+<p class="foot" id="outYears"></p>
+<p class="foot">Pillar 3 balances are shown as projected capital, not converted into guaranteed monthly income. Taxes, inflation, fees, survivor benefits, spouse pension caps, AHV early/late adjustment factors and individual pension-fund rules are not modelled.</p>
+</section>
+<section class="panel">
+<h2>How this estimate works</h2>
+<ul>
+<li>AHV: uses the monthly pension estimate you enter, multiplied by 13 annual payments under the 13th AHV pension rules effective from 2026. It does not reconstruct your official AHV entitlement.</li>
+<li>Pillar 2: projects current assets plus annual savings contributions using your chosen annual growth assumption. The projected capital is multiplied by your chosen conversion rate to estimate an annual pension.</li>
+<li>Pillar 3a and 3b: projects current balances and annual contributions separately using the chosen growth assumptions. These are capital estimates only.</li>
+</ul>
+<p class="foot">Projection assumes contributions are made at the end of each year. It does not model salary growth, changing contribution rates, partial retirement, lump-sum withdrawals or the detailed rules of a particular pension fund.</p>
+</section>
+<section class="panel">
+<h2>Official information and further checks</h2>
+<ul>
+<li><a href="https://www.bsv.admin.ch/en/retirement-steps" target="_blank" rel="noopener">Federal Social Insurance Office — Retirement</a></li>
+<li><a href="https://www.ahv-iv.ch/en/" target="_blank" rel="noopener">AHV/IV Information Centre — OASI information</a></li>
+<li><a href="https://www.ch.ch/en/taxes-and-finances/old-age-pension/3rd-pillar/" target="_blank" rel="noopener">Swiss Confederation — Third pillar</a></li>
+<li><a href="https://www.bsv.admin.ch/en/financing-of-occupational-pension-funds" target="_blank" rel="noopener">Federal Social Insurance Office — Occupational pension financing</a></li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const money=n=>'CHF '+Math.round(n).toLocaleString('en-CH');
+function future(balance,annual,rate,years){
+ const r=rate/100; let value=balance;
+ for(let i=0;i<years;i++){ value=value*(1+r)+annual; }
+ return value;
+}
+$('calcForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const age=Number($('currentAge').value), retirement=Number($('retireAge').value);
+ const years=retirement-age;
+ if(!Number.isFinite(years)||years<0){alert('Retirement age must be equal to or greater than current age.');return;}
+ const ahvYears=Number($('ahvYears').value);
+ const ahv=Number($('ahvMonthly').value);
+ const p2=future(Number($('p2Balance').value),Number($('p2Annual').value),Number($('p2Return').value),years);
+ const p3a=future(Number($('p3aBalance').value),Number($('p3aAnnual').value),Number($('p3aReturn').value),years);
+ const p3b=future(Number($('p3bBalance').value),Number($('p3bAnnual').value),Number($('p3bReturn').value),years);
+ const p2Annual=p2*Number($('p2Conversion').value)/100;
+ const ahvAnnual=ahv*13;
+ $('outP2').textContent=money(p2);
+ $('outP3').textContent=money(p3a+p3b);
+ $('outCapital').textContent=money(p2+p3a+p3b);
+ $('outAhv').textContent=money(ahv)+'/month';
+ $('outAhvAnnual').textContent=money(ahvAnnual)+'/year';
+ $('outP2Annual').textContent=money(p2Annual)+'/year';
+ $('outP2Monthly').textContent=money(p2Annual/12)+'/month';
+ $('outCombined').textContent=money(ahv+p2Annual/12)+'/month equivalent';
+ $('outCombinedAnnual').textContent=money(ahvAnnual+p2Annual)+'/year';
+ $('outYears').textContent='Projection period: '+years+' years. AHV contribution history entered: '+ahvYears+' years. Actual AHV entitlement must be confirmed by your compensation office.';
+ $('results').classList.add('show');
+ $('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('calcForm').addEventListener('reset',()=>{$('results').classList.remove('show');});
+})();
+</script>
+</body></html>
