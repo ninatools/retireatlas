@@ -29,7 +29,7 @@ test('Spain calculator applies contribution accrual rules and 14-payment annual 
   await page.locator('#languageSelect').selectOption('es');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('h1')).toHaveText('Calculadora de jubilación de España');
-  await expect(page.locator('#age')).toHaveValue('60');
+  await expect(page.locator('#age')).toHaveValue('66');
   await expect(page.locator('#percentage')).toHaveText('100.00%');
   await page.locator('#languageSelect').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
