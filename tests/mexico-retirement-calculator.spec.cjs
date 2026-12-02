@@ -108,7 +108,7 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
     assert.match(await page.locator('h1').innerText(), /Calculadora de Jubilación en México/);
     assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /index, follow/);
-    assert.equal(await page.locator('a[href="../"]').innerText(), 'English');
+    assert.deepEqual(await page.locator('#languageSelect option').allTextContents(), ['English', 'Español']);
     assert.equal(await page.locator('a[href="../../mexico/"]').innerText(), '← Volver a México');
     assert.equal(await page.evaluate(() => window.PENSION_GUARANTEED_TABLE.flat(2).length), 330);
     await page.locator('#firstYear').fill('1998');
