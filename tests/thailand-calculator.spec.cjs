@@ -18,11 +18,14 @@ const assert = require('node:assert/strict');
   assert.match(await page.locator('#benefitLabel').innerText(), /ประมาณการบำนาญประกันสังคมต่อเดือน/);
   assert.match(await page.locator('#status').innerText(), /รายได้ต่อเดือนโดยประมาณ/);
   assert.match(await page.locator('#breakdown').innerText(), /มาตรา 33/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'Thai mobile layout should not overflow horizontally');
 
   await page.locator('#scheme').selectOption('39');
   assert.equal(await page.locator('#avgWage').inputValue(), '4800');
   assert.equal(await page.locator('#avgWage').isDisabled(), true);
   assert.match(await page.locator('#monthsLabel').innerText(), /มาตรา 33\/39/);
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.equal(await page.locator('#benefitValue').innerText(), '฿1,104/mo');
 
   await page.locator('#scheme').selectOption('40');
   assert.match(await page.locator('#benefitLabel').innerText(), /มาตรา 40/);
