@@ -102,6 +102,28 @@ const assert = require('node:assert/strict');
     assert.deepEqual(audit.duplicateIds, []);
     assert.equal(audit.noOverflow, true);
     assert.deepEqual(errors, []);
+
+    // Spanish-language page: verify locale, navigation, shared statutory table, and mobile layout.
+    await page.goto('http://127.0.0.1:4173/mexico-retirement-calculator/es/', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
+    assert.match(await page.locator('h1').innerText(), /Calculadora de Jubilación en México/);
+    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex, nofollow/);
+    assert.equal(await page.locator('a[href="../"]').innerText(), 'English');
+    assert.equal(await page.locator('a[href="../../mexico/"]').innerText(), '← Volver a México');
+    assert.equal(await page.evaluate(() => window.PENSION_GUARANTEED_TABLE.flat(2).length), 330);
+    await page.locator('#firstYear').fill('1998');
+    await page.locator('#age').fill('48');
+    await page.locator('#retireAge').selectOption('60');
+    await page.locator('#weeks').fill('900');
+    await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#regime').innerText(), /Ley 97/);
+    const spanishAudit = await page.evaluate(() => ({
+      duplicateIds: [...document.querySelectorAll('[id]')].map(x => x.id).filter((id, i, a) => a.indexOf(id) !== i),
+      noOverflow: document.documentElement.scrollWidth <= window.innerWidth
+    }));
+    assert.deepEqual(spanishAudit.duplicateIds, []);
+    assert.equal(spanishAudit.noOverflow, true);
+    assert.deepEqual(errors, []);
   } finally {
     await browser.close();
   }
