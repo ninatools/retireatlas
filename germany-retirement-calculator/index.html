@@ -170,7 +170,7 @@ function apply(lang){
   // Restore the original document without reloading by reversing the dictionary.
   const reverse=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while((n=w.nextNode())){const t=n.nodeValue.trim();if(reverse[t]){const i=n.nodeValue.indexOf(t);n.nodeValue=n.nodeValue.slice(0,i)+reverse[t]+n.nodeValue.slice(i+t.length);}else if(t.startsWith("Bitte geben Sie einen gültigen Wert für ")){const m=t.match(/^Bitte geben Sie einen gültigen Wert für (.+) ein \\((.+) bis (.+)\\)\\.$/);if(m){const i=n.nodeValue.indexOf(t);n.nodeValue=n.nodeValue.slice(0,i)+"Please enter a valid "+(Object.keys(translations).find(k=>translations[k]===m[1])||m[1])+" ("+m[2]+" to "+m[3]+")."+n.nodeValue.slice(i+t.length);}}}
+  while((n=w.nextNode())){const t=n.nodeValue.trim();if(reverse[t]){const i=n.nodeValue.indexOf(t);n.nodeValue=n.nodeValue.slice(0,i)+reverse[t]+n.nodeValue.slice(i+t.length);}else if(t.startsWith("Bitte geben Sie einen gültigen Wert für ")){const m=t.match(/^Bitte geben Sie einen gültigen Wert für (.+) ein \((.+) bis (.+)\)\.$/);if(m){const i=n.nodeValue.indexOf(t);n.nodeValue=n.nodeValue.slice(0,i)+"Please enter a valid "+(Object.keys(translations).find(k=>translations[k]===m[1])||m[1])+" ("+m[2]+" to "+m[3]+")."+n.nodeValue.slice(i+t.length);}}}
   document.title=titleEN;button.textContent="Deutsch";button.setAttribute("aria-label","Switch to German");
  }
 }
