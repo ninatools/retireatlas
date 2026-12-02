@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Estimate Thai Social Security old-age pension under Sections 33 and 39, Section 40 old-age benefits, and personal retirement savings.">
+<meta name="description" content="Estimate Thai Social Security old-age pension under Sections 33 and 39, review Section 40 coverage, and project personal retirement savings.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://myretireatlas.com/thailand-retirement-calculator/">
 <meta name="theme-color" content="#142b49">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RetireAtlas">
 <meta property="og:title" content="Thailand Retirement Calculator: Social Security & Savings | RetireAtlas">
-<meta property="og:description" content="Estimate Thai Social Security old-age benefits and personal retirement savings with clearly stated assumptions.">
+<meta property="og:description" content="Estimate Thai Social Security Sections 33/39 pension and personal retirement savings with clearly stated assumptions.">
 <meta property="og:url" content="https://myretireatlas.com/thailand-retirement-calculator/">
 <title>Thailand Retirement Calculator: Social Security & Savings | RetireAtlas</title>
 <style>
@@ -36,8 +36,8 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 <body>
 <header><div class="nav"><a class="brand" href="../">Retire<span>Atlas</span></a><a class="nav-note" href="../#calculators">All retirement calculators</a></div></header>
 <main>
-<section class="hero"><div class="eyebrow">Free retirement planning tool · 2026 legal reference</div><h1>Thailand Retirement Calculator</h1><p>Estimate Thai Social Security old-age benefits under Sections 33, 39 or 40, together with your personal retirement savings. All results are shown in Thai baht (THB).</p></section>
-<div class="notice"><strong>Planning estimate only.</strong> This educational calculator is not an official Social Security Office (SSO) calculator, benefit statement, legal opinion, tax calculation or financial advice. For Sections 33 and 39, the estimate uses the currently published 60-month final-wage formula. The proposed CARE formula is not treated as law until its Ministerial Regulation is officially published and effective. Section 40 benefits are estimated separately. Confirm your contribution record and entitlement with the SSO.</div>
+<section class="hero"><div class="eyebrow">Free retirement planning tool · 2026 legal reference</div><h1>Thailand Retirement Calculator</h1><p>Estimate Thai Social Security pension under Sections 33/39 and personal retirement savings. Section 40 old-age benefits are not estimated pending confirmation of current rules. All results are shown in Thai baht (THB).</p></section>
+<div class="notice"><strong>Planning estimate only.</strong> This educational calculator is not an official Social Security Office (SSO) calculator, benefit statement, legal opinion, tax calculation or financial advice. For Sections 33 and 39, the estimate uses the currently published 60-month final-wage formula. The proposed CARE formula is not treated as law until its Ministerial Regulation is officially published and effective. Section 40 old-age benefits are not estimated in this version because current official descriptions conflict on Option 3. Confirm your contribution record and entitlement with the SSO.</div>
 <div class="layout">
 <section class="card" aria-labelledby="input-title"><h2 id="input-title">Your retirement plan</h2>
 <form id="calcForm" novalidate>
@@ -72,7 +72,7 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 <div class="card"><h2>Income and savings breakdown</h2><div class="result-list" id="breakdown"><div class="small">Your results will appear here.</div></div><p class="disclaimer">Personal savings withdrawals are modelled as a level monthly withdrawal in today's money over the selected retirement period, assuming no further investment growth after retirement. The tax treatment of pensions and investments is not calculated.</p></div>
 <div class="card"><h2>How the estimate works</h2>
 <p class="small"><strong>Sections 33 and 39:</strong> The currently published SSO formula is 20% of the average wage over the final 60 months used for contributions when at least 180 contribution months have been completed, plus 1.5 percentage points for each complete 12-month period above 180. General entitlement also requires age 55 and termination of insured status. This page does not calculate the old-age lump sum for fewer than 180 months.</p>
-<p class="small"><strong>Section 40:</strong> Option 1 has no old-age benefit. Options 2 and 3 are modelled as an estimated lump sum based on the published monthly old-age benefit amount (THB 50 or THB 150 per contribution month), additional voluntary savings and an assumed return. Option 3 includes the published additional THB 10,000 benefit after at least 180 contribution months. The SSO's actual credited return and your individual record may differ.</p>
+<p class="small"><strong>Section 40:</strong> Option 1 has no old-age benefit. Section 40 old-age benefits are not calculated in this version. The SSO citizen guide describes Options 2 and 3 as lump-sum benefits, while the Ministry of Labour’s 18 January 2026 announcement describes Option 3 as a pension. The current payment formula and effect of subsequent legal amendments must be reconciled against the operative Royal Decree and SSO regulations before a reliable estimate can be published.</p>
 <p class="small"><strong>Personal savings:</strong> Future value is projected using monthly contributions and the annual return assumption. The projected balance is converted to today's baht using the inflation assumption, then spread evenly over the years from retirement age to your plan-through age.</p>
 <p class="small"><strong>CARE:</strong> The proposed CARE method is not used as the current-law result. It requires official implementation details and a complete contribution/wage history. The calculator will be updated when the regulation is published and effective.</p>
 </div>
@@ -80,13 +80,14 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 </div>
 <section class="card sources"><h2>Official sources and important limitations</h2><ul>
 <li><a href="https://www.sso.go.th/wpr/main/service/กองทุนประกันสังคม_detail_detail_1_125_695/235_235" target="_blank" rel="noopener">Social Security Office — old-age pension and gratuity rules (Sections 33/39)</a></li>
-<li><a href="https://www.sso.go.th/wpr/main/service/กองทุนประกันสังคม_detail_detail_1_125_698/249_249" target="_blank" rel="noopener">Social Security Office — Section 40 old-age benefit conditions and amounts</a></li>
+<li><a href="https://www.sso.go.th/wpr/main/service/กองทุนประกันสังคม_detail_detail_1_125_698/249_249" target="_blank" rel="noopener">Social Security Office — Section 40 old-age benefit conditions and amounts (citizen guide)</a></li>
+<li><a href="https://www.mol.go.th/en/news/over-500000-section-40-insured-persons-rejoice-following-labour-ministers-drive-to-enhance-social-security-benefits-aligned-with-current-economic-conditions-outpatient-medical-compensation-increased-from-50-to-200-baht-visit-maximum-income-compensation-for-disability-cases-raised-from-1000-to-3000-baht" target="_blank" rel="noopener">Ministry of Labour — Section 40 benefit changes announced 18 January 2026</a></li>
 <li><a href="https://eself.sso.go.th/assets/File/SSOeSelfUserManual.pdf" target="_blank" rel="noopener">Social Security Office — eSelf manual, including Section 39 wage base and pension calculation notes</a></li>
 <li><a href="https://info.go.th/citizen-guides/94e56e1e-3bc7-4a35-a31d-c9bac5b08d8d" target="_blank" rel="noopener">Government citizen guide — Section 40 old-age benefit application</a></li>
 <li><a href="https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/632a06fb95fff1b6cbd09d307c902938.pdf#page=19" target="_blank" rel="noopener">Social Security Office — CARE formula technical specification (draft implementation reference; not treated as current law)</a></li>
 <li><a href="https://www.thaigov.go.th/th/news/166391" target="_blank" rel="noopener">Thai Government — Cabinet approval in principle of the CARE draft regulation</a></li>
 </ul>
-<p class="disclaimer">The Section 40 information published by different government channels has used differing English descriptions for Option 3. This estimator follows the SSO citizen-guide description of a lump-sum benefit, not a monthly lifetime pension. Always confirm your current entitlement with the SSO (hotline 1506).</p>
+<p class="disclaimer">Official materials currently differ in their description of Section 40 Option 3: the SSO citizen guide describes an old-age lump sum, while the Ministry of Labour announcement dated 18 January 2026 calls it a pension. For this reason, this calculator does not estimate Section 40 old-age benefits until the operative legal text and payment formula are confirmed. Contact the SSO at 1506 for an individual entitlement statement.</p>
 </section>
 <div class="footer">RetireAtlas · Educational retirement planning tools · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-of-use/">Terms of Use</a></div>
 </main>
@@ -98,7 +99,7 @@ const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const show=(id,on)=>$(id).hidden=!on;
 function syncFields(){
  const s=scheme.value,is40=s==='40';
- show('wageFields',!is40);show('s39HistoryField',s==='39');show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',is40);show('s40ExtraField',is40&&$('s40option').value!=='1');
+ show('wageFields',!is40);show('s39HistoryField',s==='39');show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',is40);show('s40ExtraField',false);
   $('monthsLabel').textContent=is40?'Section 40 contribution months completed':'Contribution months completed (Sections 33/39)';
  $('futureMonthsLabel').textContent=is40?'Additional Section 40 contribution months expected':'Additional Sections 33/39 contribution months expected';
  const wageInput=$('avgWage');const fixed39=s==='39'&&$('s39History').value==='all39';wageInput.disabled=fixed39;if(fixed39)wageInput.value='4800';else if(s==='33'&&wageInput.value==='4800')wageInput.value='17500';
@@ -136,21 +137,13 @@ function calc(e){
    }
  }else{
    const option=$('s40option').value;
-   const extra=v('s40Extra');
-   if(option==='1'){benefit=0;benefitType='No Section 40 old-age benefit';notes.push('Section 40 Option 1 does not include an old-age benefit.');}
-   else{
-     if(!Number.isFinite(extra)||extra<0||extra>1000){error.textContent='Additional Section 40 savings must be between THB 0 and THB 1,000 per month.';error.style.display='block';return;}
-     benefitType='Estimated old-age lump sum (before SSO annual returns)';
-     if(retire>=60&&$('s40Ceased').value==='yes'){
-       const base=(option==='2'?50:150)*totalMonths;
-       benefit=base+extra*totalMonths;
-       if(option==='3'&&totalMonths>=180)benefit+=10000;
-       notes.push('Illustrative base old-age amount: '+money(base)+'.');
-       notes.push('Additional savings are added without estimating SSO annual returns. Actual credited returns are set by SSO and are not forecast here.');
-       if(option==='3')notes.push(totalMonths>=180?'Includes the published THB 10,000 additional benefit for 180 or more contribution months.':'The additional THB 10,000 Option 3 benefit is not included because 180 months have not been reached.');
-     }else{
-       benefit=0;notes.push('Section 40 old-age benefit generally requires age 60 and ending Section 40 insured status.');
-     }
+   benefit=0;
+   benefitType=option==='1'?'No Section 40 old-age benefit':'Section 40 old-age benefit — not estimated';
+   if(option==='1'){
+     notes.push('Section 40 Option 1 does not include an old-age benefit.');
+   }else{
+     notes.push('No Section 40 old-age amount is calculated in this version because current official materials describe Option 3 differently (lump sum in the SSO citizen guide; pension in the Ministry of Labour announcement dated 18 January 2026).');
+     notes.push('Confirm the operative legal rules, contribution history and individual entitlement with SSO before relying on an estimate.');
    }
  }
  const years=retire-age, n=years*12, rm=Math.pow(1+rate,1/12)-1;
@@ -176,10 +169,10 @@ function calc(e){
  ];
  $('breakdown').innerHTML=rows.map(([a,b])=>'<div class="result-row"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+notes.map(t=>'<p class="small">'+t+'</p>').join('');
  $('status').className='status'+(gap<0?' warning':'');
- $('status').textContent=(gap>=0?'Your estimated monthly income is at or above your stated goal. ':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing. ')+(s==='40'?'The Section 40 lump sum is shown separately and is not included in monthly income. ':'')+'This is an educational projection, not a guaranteed benefit.';
+ $('status').textContent=(gap>=0?'Your estimated monthly income is at or above your stated goal. ':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing. ')+(s==='40'?'Section 40 old-age benefits are not estimated and are not included in monthly income. ':'')+'This is an educational projection, not a guaranteed benefit.';
 }
 scheme.addEventListener('change',syncFields);$('s39History').addEventListener('change',syncFields);
-$('s40option').addEventListener('change',()=>show('s40ExtraField',scheme.value==='40'&&$('s40option').value!=='1'));
+$('s40option').addEventListener('change',()=>show('s40ExtraField',false));
 form.addEventListener('submit',calc);
 form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';},0));
 syncFields();
