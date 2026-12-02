@@ -16,8 +16,28 @@ const assert = require('node:assert/strict');
 
     await page.locator('#weeks').fill('500');
     await page.locator('#mexForm button[type="submit"]').click();
-    assert.equal(await page.locator('#ley73').innerText(), 'Not calculated');
-    assert.match(await page.locator('#ley73Status').innerText(), /Eligibility screening passed/);
+    assert.match(await page.locator('#ley73').innerText(), /MXN 7,609\/mo/);
+    assert.match(await page.locator('#ley73Status').innerText(), /basic amount 42.67%/);
+    assert.match(await page.locator('#ley73Status').innerText(), /annual increments 8 × 1.615%/);
+
+    await page.locator('#retireMonths').selectOption('5');
+    await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#ley73').innerText(), /MXN 7,609\/mo/);
+    await page.locator('#retireMonths').selectOption('6');
+    await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#ley73').innerText(), /MXN 8,116\/mo/);
+
+    await page.locator('#retireAge').selectOption('65');
+    await page.locator('#retireMonths').selectOption('0');
+    await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#ley73').innerText(), /MXN 10,145\/mo/);
+
+    await page.locator('#retireAge').selectOption('60');
+    await page.locator('#retireMonths').selectOption('0');
+    await page.locator('#ley73AvgSbc').fill('4000');
+    await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#ley73Status').innerText(), /10× wage ceiling applied/);
+    await page.locator('#ley73AvgSbc').fill('600');
 
     await page.locator('#firstYear').fill('1998');
     await page.locator('#mexForm button[type="submit"]').click();
