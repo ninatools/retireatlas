@@ -34,14 +34,14 @@ Eligibility screening:
 
 Pension estimate:
 - Use the entered average daily SBC for the last 250 credited contribution weeks.
-- Apply the historical Ley 73 Article 167 basic amount and annual increment table. The first row must reflect the SCJN interpretation: up to 1.00 minimum-wage multiple = 80.00% basic and 0.563% increment; subsequent bands must be aligned with the corrected table.
+- Apply the corrected historical Ley 73 Article 167 percentage table (22 salary bands). The first band, up to 1.00 minimum-wage multiple, is 80.00% basic and 0.563% annual increment; subsequent bands follow the table as approved by the legislative process and clarified by judicial precedent. Do not copy the misaligned 27 Dec 1990 DOF printing without the judicial correction.
 - Full increment per 52 weeks beyond 500; 13–26 residual weeks count as half an increment; more than 26 as one increment; fewer than 13 as none.
-- Apply Article 171 age factor: 60=75%, 61=80%, 62=85%, 63=90%, 64=95%, 65=100%.
+- Calculate annual base pension as average daily SBC × 365 × basic percentage / 100; calculate annual increment as average daily SBC × 365 × annual increment percentage × increment count / 100; sum, divide by 12, then apply Article 171 age factor: 60=75%, 61=80%, 62=85%, 63=90%, 64=95%, 65+=100%. Six or more additional months round the completed age up one year for this factor.
 - Salary averaging uses the final 250 contribution weeks. A one-number average input is explicitly labelled as a proxy.
 - Do not silently use UMA as the historical wage unit. The historical salary-band reference must be checked against the applicable minimum-wage reference and official IMSS calculation procedure.\n- Distinguish the salary ceiling for contribution registration from the pension amount ceiling. The historical Article 169 rule and relevant judicial interpretation describe a 100% limit relative to the average salary used to calculate the pension; do not impose a blanket 10-times-minimum-wage cap on the pension average. Any legal treatment of the user’s actual registered SBC must be verified against the individual IMSS record and applicable precedent.
-- Family allocations, assistance, aguinaldo, minimum pension interactions, conservation-of-rights determinations, and individualized IMSS adjustments are not included in the initial estimate.
+- The initial output is the gross base pension before family allocations, assistance, aguinaldo, taxes, minimum pension interactions, Article 169 family-allocation cap interactions, conservation-of-rights determinations, and individualized IMSS adjustments. These are not included until their legal handling is separately verified.
 
-If the legal wage reference required to classify the salary band or cap cannot be reliably established for the selected retirement year, withhold the numerical Ley 73 estimate and explain why rather than guessing.
+The user must supply or confirm the general minimum-wage reference applicable at the planned pension date. Label the default 2026 rate as a proxy; do not imply it is a forecast of future minimum-wage changes.
 
 ## 4. Ley 97 and AFORE
 
@@ -81,7 +81,7 @@ Display ending balance and scenario assumptions. Keep RCV and voluntary savings 
 - Ley 73 registration date before/after 1 July 1997.
 - Ley 73 weeks 499/500; ages 59/60/61/62/63/64/65.
 - Increment boundaries: 12/13/26/27/52 residual weeks.
-- Corrected Article 167 salary-band boundaries.
+- Corrected Article 167 salary-band boundaries and the 10× minimum-wage ceiling.\n- Ley 73 age-month rounding at 5 and 6 months.\n- Formula outputs against hand-calculated reference cases.
 - Withhold Ley 73 result if wage reference/cap cannot be verified.
 - Ley 97 qualifying weeks for 2026–2031.
 - AFORE 2026 employer CEAV rates for all eight SBC bands; employer 2% retirement and employee 1.125% CEAV.
