@@ -52,6 +52,17 @@ const assert = require('node:assert/strict');
   assert.match(await page.locator('#benefitValue').innerText(), /฿63,250/);
   assert.match(await page.locator('#breakdown').innerText(), /10,000 บาท/);
 
+  await page.locator('#futureMonths').fill('0');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#benefitValue').innerText(), /฿44,250/);
+  assert.match(await page.locator('#breakdown').innerText(), /น้อยกว่า 180 เดือน/);
+  await page.locator('#futureMonths').fill('36');
+
+  await page.locator('#s40Extra').fill('1001');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#error').innerText(), /1,000 บาท/);
+  await page.locator('#s40Extra').fill('100');
+
   await page.locator('#s40option').selectOption('1');
   await page.locator('#calcForm button[type="submit"]').click();
   assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
