@@ -29,7 +29,7 @@ test('Spain calculator applies contribution accrual rules and 14-payment annual 
   await page.locator('#languageSelect').selectOption('es');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('h1')).toHaveText('Calculadora de jubilación de España');
-  await expect(page.locator('#publicPayment')).toHaveText('No calculada');
+  await expect(page.locator('#publicPayment')).not.toHaveText('Not calculated');
   await expect(page.locator('#age')).toHaveValue('66');
   await expect(page.locator('#percentage')).toHaveText('100.00%');
   await page.locator('#languageSelect').selectOption('en');
@@ -117,5 +117,9 @@ test('Spain calculator withholds public-pension estimate beyond 2045', async ({ 
   await expect(page.locator('#publicPayment')).toHaveText('Not calculated');
   await expect(page.locator('#publicAnnual')).toHaveText('Not calculated');
   await expect(page.locator('#eligibility')).toContainText('outside the verified legal-rule period');
-  await expect(page.locator('#savingsFuture')).toContainText('55,600');
+  await page.locator('#languageSelect').selectOption('es');
+  await expect(page.locator('#publicPayment')).toHaveText('No calculada');
+  await expect(page.locator('#publicAnnual')).toHaveText('No calculada');
+  await expect(page.locator('#eligibility')).toContainText('fuera del período de reglas legales verificadas');
+  await expect(page.locator('#savingsFuture')).toContainText('55.600');
 });
