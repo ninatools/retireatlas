@@ -299,11 +299,12 @@ function calc(e){
  $('breakdown').innerHTML=rows.map(([a,b])=>'<div class="result-row"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+notes.map(t=>'<p class="small">'+t+'</p>').join('');
  $('status').className='status'+(gap<0?' warning':'');
  $('status').textContent=(gap>=0?'Your estimated monthly income is at or above your stated goal. ':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing. ')+(s==='40'?'Section 40 old-age benefits are not estimated and are not included in monthly income. ':'')+'This is an educational projection, not a guaranteed benefit.';
+ applyLanguage();
 }
-scheme.addEventListener('change',syncFields);$('s39History').addEventListener('change',syncFields);
+scheme.addEventListener('change',()=>{syncFields();applyLanguage();});$('s39History').addEventListener('change',syncFields);
 $('s40option').addEventListener('change',()=>show('s40ExtraField',false));
 form.addEventListener('submit',calc);
-form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';},0));
+form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';applyLanguage();},0));
 syncFields();
 applyLanguage();
 })();
