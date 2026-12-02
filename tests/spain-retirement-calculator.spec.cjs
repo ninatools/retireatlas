@@ -80,7 +80,8 @@ test('Spain calculator supports the verified 2045 statutory rules', async ({ pag
   await page.getByRole('button', { name: 'Calculate my estimate' }).click();
   await expect(page.locator('#percentage')).toHaveText('93.32%');
   await expect(page.locator('#regBase')).toContainText('1,714.29');
-  await expect(page.locator('#publicPayment')).not.toHaveText('Not calculated');
+  await expect(page.locator('#publicPayment')).toHaveText('€1,599.77');
+  await expect(page.locator('#publicAnnual')).toHaveText('€22,396.80');
   await expect(page.locator('#eligibility')).toContainText('thresholds used in this estimate are met');
 });
 
