@@ -1,7 +1,7 @@
 name: Calculator language switcher tests
 on:
   push:
-    branches: [feature/calculator-language-switchers, ui/native-language-selectors, feature/portugal-retirement-calculator, feature/spain-retirement-calculator, fix/spain-calculator-status-2045]
+    branches: [feature/calculator-language-switchers, ui/native-language-selectors, feature/portugal-retirement-calculator, feature/spain-retirement-calculator]
   pull_request:
     paths:
       - 'germany-retirement-calculator/**'
