@@ -1,7 +1,7 @@
 # Switzerland Retirement Calculator — methodology (draft)
 
 ## Status
-Preview only. This page is intentionally marked `noindex, nofollow` until reviewed and approved.
+Approved for indexing after browser validation. The page uses `index, follow` and is included in the public sitemap.
 
 ## Scope
 An educational projection across Switzerland's three pillars:
