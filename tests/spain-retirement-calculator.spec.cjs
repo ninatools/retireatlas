@@ -39,12 +39,12 @@ test('Spain calculator applies contribution accrual rules and 14-payment annual 
 
 test('Spain calculator applies 2027 accrual and ordinary-age threshold', async ({ page }) => {
   await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
-  await page.locator('#age').fill('60');
-  await page.locator('#retireAge').fill('61');
+  await page.locator('#age').fill('30');
+  await page.locator('#retireAge').fill('31');
   await page.locator('#years').fill('15');
-  await page.locator('#futureYears').fill('22');
+  await page.locator('#futureYears').fill('1');
   await page.getByRole('button', { name: 'Calculate my estimate' }).click();
-  await expect(page.locator('#percentage')).toHaveText('100.00%');
+  await expect(page.locator('#percentage')).toHaveText('50.19%');
   await expect(page.locator('#eligibility')).toContainText('ordinary retirement age');
 });
 
