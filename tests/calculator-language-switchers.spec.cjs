@@ -9,6 +9,8 @@ for (const item of cases) {
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:8000${item.path}`);
+    await expect(page.locator('label[for="languageToggle"]')).toHaveText('Language');
+    await expect(page.locator('label[for="languageToggle"]')).toBeVisible();
     const before = (await page.locator('#netIncome').innerText()).replace(/\D/g, '');
     await page.locator('#languageToggle').click();
     await expect(page.locator('html')).toHaveAttribute('lang', item.lang);
