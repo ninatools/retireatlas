@@ -138,7 +138,7 @@ function calculate(e){
  const normal=supportedYear?ordinaryAge(startYear,totalMonths):null;
  const ageOK=supportedYear?retire+1e-6>=normal:false;
  const pensionAvailable=supportedYear&&eligible&&ageOK;
- const unavailable=lang==="es"?"No calculado":"Not calculated";
+ const unavailable=lang==="es"?"No calculada":"Not calculated";
  const publicPayment=pensionAvailable?regulatoryBase*pct/100:null;
  const annual=publicPayment===null?null:publicPayment*14;
  const months=Math.max(0,Math.round((retire-age)*12));
