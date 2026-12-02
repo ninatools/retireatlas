@@ -127,7 +127,7 @@ function calculate(e){
  for(const id of ids){const el=$(id),v=num(id);el.setCustomValidity("");const min=Number(el.min),max=Number(el.max);if(!Number.isFinite(v)||v<min||v>max){el.setCustomValidity(lang==="es"?"Introduzca un valor válido.":"Please enter a valid value.");el.reportValidity();return;}}
  const age=num("age"),retire=num("retireAge"),pastMonths=Math.round(num("years")*12),futureMonths=Math.round(num("futureYears")*12),totalMonths=pastMonths+futureMonths;
  if(retire<age){$("retireAge").setCustomValidity(lang==="es"?"La edad de jubilación debe ser posterior a la edad actual.":"Retirement age must be later than your current age.");$("retireAge").reportValidity();return;}
- if(num("years")>age-15+1){$("years").setCustomValidity(lang==="es"?"Los años cotizados no pueden superar el tiempo transcurrido desde los 15 años.":"Contribution years cannot exceed elapsed time since age 15.");$("years").reportValidity();return;}
+ if(num("years")>age-15+1e-6){$("years").setCustomValidity(lang==="es"?"Los años cotizados no pueden superar el tiempo transcurrido desde los 15 años.":"Contribution years cannot exceed elapsed time since age 15.");$("years").reportValidity();return;}\n if(num("futureYears")>retire-age+1e-6){$("futureYears").setCustomValidity(lang==="es"?"Los años adicionales no pueden superar el tiempo hasta la edad de jubilación prevista.":"Additional contribution years cannot exceed the time until your planned retirement age.");$("futureYears").reportValidity();return;}
  const startYear=new Date().getFullYear()+Math.floor(retire-age);
  const pct=contributionPct(totalMonths,startYear);
  const ratio=baseParams(startYear);
