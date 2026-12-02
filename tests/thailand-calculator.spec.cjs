@@ -31,7 +31,11 @@ const assert = require('node:assert/strict');
   assert.match(await page.locator('#benefitLabel').innerText(), /มาตรา 40/);
   await page.locator('#calcForm button[type="submit"]').click();
   assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
-  assert.match(await page.locator('#breakdown').innerText(), /ยังไม่ประมาณการ/);
+  assert.match(await page.locator('#breakdown').innerText(), /ไม่มีสิทธิชราภาพมาตรา 40/);
+  await page.locator('#s40option').selectOption('2');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#breakdown').innerText(), /ยังไม่ประมาณการสิทธิชราภาพมาตรา 40/);
+  assert.match(await page.locator('#breakdown').innerText(), /ไม่รวมไว้ในรายได้รายเดือน/);
 
   await page.locator('#age').fill('17');
   await page.locator('#calcForm button[type="submit"]').click();
