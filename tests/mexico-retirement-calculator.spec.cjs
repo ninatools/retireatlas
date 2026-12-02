@@ -103,12 +103,12 @@ const assert = require('node:assert/strict');
     assert.equal(audit.noOverflow, true);
     assert.deepEqual(errors, []);
 
-    // Spanish-language page: verify locale, navigation, shared statutory table, and mobile layout.
+    // Spanish-language page: verify locale, indexability, navigation, shared statutory table, and mobile layout.
     await page.goto('http://127.0.0.1:4173/mexico-retirement-calculator/es/', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
     assert.match(await page.locator('h1').innerText(), /Calculadora de Jubilación en México/);
-    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex, nofollow/);
-    assert.equal(await page.locator('a[href="../"]').innerText(), 'English');
+    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /index, follow/);
+    assert.deepEqual(await page.locator('#languageSelect option').allTextContents(), ['English', 'Español']);
     assert.equal(await page.locator('a[href="../../mexico/"]').innerText(), '← Volver a México');
     assert.equal(await page.evaluate(() => window.PENSION_GUARANTEED_TABLE.flat(2).length), 330);
     await page.locator('#firstYear').fill('1998');
