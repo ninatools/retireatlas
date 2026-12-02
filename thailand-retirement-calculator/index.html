@@ -187,6 +187,11 @@ const th={
 'Inflation':'เงินเฟ้อ',
 'Monthly income goal':'เป้าหมายรายได้ต่อเดือน',
 'Coverage':'ประเภทประกันสังคม',
+'Section 33':'มาตรา 33',
+'Section 39':'มาตรา 39',
+'Section 40':'มาตรา 40',
+'Pension rate: ':'อัตราบำนาญ: ',
+'Final 60-month average wage used: ':'ใช้ค่าจ้างเฉลี่ย 60 เดือนสุดท้าย: ',
 'Projected contribution months':'จำนวนเดือนส่งเงินสมทบรวมตามแผน',
 'Monthly pension':'บำนาญรายเดือน',
 'No Section 40 old-age benefit':'ไม่มีสิทธิชราภาพมาตรา 40',
@@ -209,8 +214,13 @@ const th={
 const enByTh=Object.fromEntries(Object.entries(th).map(([en,thai])=>[thai,en]));
 function translateNode(node){
  const current=node.nodeValue;
- if(currentLanguage==='th')node.nodeValue=th[current]??current;
- else node.nodeValue=enByTh[current]??current;
+ const dictionary=currentLanguage==='th'?th:enByTh;
+ if(dictionary[current]){node.nodeValue=dictionary[current];return;}
+ let translated=current;
+ for(const [from,to] of Object.entries(dictionary).sort((a,b)=>b[0].length-a[0].length)){
+   if(from)translated=translated.split(from).join(to);
+ }
+ node.nodeValue=translated;
 }
 function applyLanguage(){
  currentLanguage=languageSelect.value;
