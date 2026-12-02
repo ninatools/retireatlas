@@ -68,3 +68,20 @@ test('Spain calculator handles savings, zero return, and mobile layout', async (
   expect(audit.duplicateIds).toEqual([]);
   expect(audit.overflow).toBe(false);
 });
+
+test('Spain calculator does not extrapolate public-pension rules beyond 2044', async ({ page }) => {
+  await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
+  await page.locator('#age').fill('48');
+  await page.locator('#retireAge').fill('67');
+  await page.locator('#years').fill('15');
+  await page.locator('#futureYears').fill('19');
+  await page.locator('#savings').fill('10000');
+  await page.locator('#monthly').fill('200');
+  await page.locator('#return').fill('0');
+  await page.locator('#inflation').fill('0');
+  await page.getByRole('button', { name: 'Calculate my estimate' }).click();
+  await expect(page.locator('#percentage')).toHaveText('—');
+  await expect(page.locator('#regBase')).toHaveText('—');
+  await expect(page.locator('#eligibility')).toContainText('outside the verified legal-rule period');
+  await expect(page.locator('#savingsFuture')).toContainText('55,600');
+});
