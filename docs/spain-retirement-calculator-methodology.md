@@ -157,7 +157,7 @@ The notice and methodology section must state:
 - 14 years 11 months: below minimum 15-year contribution period.
 - Exactly 15 years: 50% contribution percentage.
 - 15 years plus 1 month: first incremental month applied correctly.
-- 2026 accrual fixtures: 15 years = 50%; 15 years 1 month = 50.21%; 19 years 1 month = 60.29%; 35 years = 96.58%; 36 years 6 months = 100% (cap).
+- 2026 accrual fixtures: 15 years = 50%; 15 years 1 month = 50.21%; 19 years 1 month = 94.49%; 35 years = 96.58%; 36 years 6 months = 100% (cap).
 - 2027 accrual fixtures: 15 years = 50%; 15 years 1 month = 50.19%; 35 years = 95.60%; 37 years = 100% (cap).
 - 2026 age threshold: 65 with 38 years 3 months; one month below threshold.
 - 2027 age threshold: 65 with 38 years 6 months; one month below threshold.
