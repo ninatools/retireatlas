@@ -9,11 +9,11 @@ for (const item of cases) {
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:8000${item.path}`);
-    const before = (await page.locator('#netIncome').innerText()).replace(/\\D/g, '');
+    const before = (await page.locator('#netIncome').innerText()).replace(/\D/g, '');
     await page.getByRole('button', { name: item.button }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', item.lang);
     await expect(page.locator('#input-title')).toContainText(item.inputHeading);
-    const after = (await page.locator('#netIncome').innerText()).replace(/\\D/g, '');
+    const after = (await page.locator('#netIncome').innerText()).replace(/\D/g, '');
     expect(after).toBe(before);
     await page.getByRole('button', { name: item.back }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
