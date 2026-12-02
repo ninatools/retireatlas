@@ -129,9 +129,9 @@ function calculate(e){
  if(e)e.preventDefault();
  const age=num("age"),retire=num("retireAge"),past=num("years"),pre=num("pre2002"),salary=num("salary"),growth=num("growth"),future=num("futureYears"),savings=num("savings"),monthly=num("monthly"),rate=num("return")/100,withdrawYears=num("withdrawYears");
  const fields=[["age",18,75],["retireAge",55,75],["years",0,55],["pre2002",0,40],["salary",0,100000],["growth",-5,10],["futureYears",0,40],["savings",0,1e8],["monthly",0,1e5],["return",-10,20],["withdrawYears",1,40]];
- for(const [id,min,max] of fields){const el=$(id),v=num(id);el.setCustomValidity("");if(!Number.isFinite(v)||v<min||v>max){el.setCustomValidity("Please enter a value from "+min+" to "+max+".");el.reportValidity();return;}}
- if(pre>past){$("pre2002").setCustomValidity("Pre-2002 years cannot exceed completed contribution years.");$("pre2002").reportValidity();return;}
- if(retire<age){$("retireAge").setCustomValidity("Planned pension age must be later than your current age.");$("retireAge").reportValidity();return;}
+ for(const [id,min,max] of fields){const el=$(id),v=num(id);el.setCustomValidity("");if(!Number.isFinite(v)||v<min||v>max){el.setCustomValidity(language==="pt"?"Introduza um valor entre "+min+" e "+max+".":"Please enter a value from "+min+" to "+max+".");el.reportValidity();return;}}
+ if(pre>past){$("pre2002").setCustomValidity(language==="pt"?"Os anos anteriores a 2002 não podem exceder os anos de contribuições já cumpridos.":"Pre-2002 years cannot exceed completed contribution years.");$("pre2002").reportValidity();return;}
+ if(retire<age){$("retireAge").setCustomValidity(language==="pt"?"A idade prevista para a pensão deve ser superior à idade atual.":"Planned pension age must be later than your current age.");$("retireAge").reportValidity();return;}
  const total=past+future;
  const pensionYear=new Date().getFullYear()+Math.floor(retire-age);
  const normalAge=normalAgeForYear(pensionYear);
@@ -224,7 +224,7 @@ const select=$("languageSelect");
 const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([en,pt])=>[pt,en]));
 function translateNode(node,toEnglish=false){
  if(node.nodeType===3){const raw=node.nodeValue,t=raw.trim(),dict=toEnglish?reverseTranslations:translations;if(dict[t]){const i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+dict[t]+raw.slice(i+t.length);}}
- else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT","SELECT"].includes(node.tagName)){for(const child of [...node.childNodes])translateNode(child,toEnglish);}
+ else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT"].includes(node.tagName)&&!(node.tagName==="SELECT"&&node.id==="languageSelect")){for(const child of [...node.childNodes])translateNode(child,toEnglish);}
 }
 function setLanguage(lang){
  language=lang;
