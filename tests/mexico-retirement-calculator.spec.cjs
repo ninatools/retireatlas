@@ -16,6 +16,10 @@ const assert = require('node:assert/strict');
 
     await page.locator('#weeks').fill('500');
     await page.locator('#mexForm button[type="submit"]').click();
+    assert.match(await page.locator('#ley73Status').innerText(), /annual increments 0 × 1.615%/);
+
+    await page.locator('#weeks').fill('900');
+    await page.locator('#mexForm button[type="submit"]').click();
     assert.match(await page.locator('#ley73').innerText(), /MXN 9,582\/mo/);
     assert.match(await page.locator('#ley73Status').innerText(), /basic amount 42.67%/);
     assert.match(await page.locator('#ley73Status').innerText(), /annual increments 8 × 1.615%/);
