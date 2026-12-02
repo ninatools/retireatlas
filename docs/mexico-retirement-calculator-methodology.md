@@ -1,0 +1,94 @@
+# Mexico Retirement Calculator — Methodology
+
+Status: approved methodology; implementation on feature branch only.
+Branch: feature/mexico-retirement-calculator
+Base: main at a8dd8f5ab30b04d418e6ba968af6fb33b74fb8f7
+
+## 1. Scope
+
+Build an independent educational estimator for Mexico's IMSS retirement pathways:
+- Ley 73: eligibility screening and an indicative pension estimate using the historical Ley 73 Article 167 table, Article 171 age percentages, and the 250-week average SBC input.
+- Ley 97: eligibility screening, AFORE accumulation projection, and separate Pensión Garantizada information.
+- Fondo de Pensiones para el Bienestar: separate eligibility explainer; never assume automatic entitlement.
+- Cuota Social: include only when an applicable official amount and effective date are verified.
+
+This is not an IMSS decision, official pension forecast, legal advice, tax advice, or a quote from an AFORE/insurer.
+
+## 2. Inputs
+
+Common: date/year of first IMSS registration, age/current date, intended retirement age/year, credited contribution weeks, daily or monthly SBC, and whether the user is currently contributing.
+
+Ley 73: average daily SBC over the last 250 contribution weeks. A single average is a Quick Estimate proxy; the official record and applicable salary cap/grouping must be confirmed.
+
+Ley 97: current AFORE RCV balance, voluntary savings balance/contribution, current SBC, contribution continuity assumption, selected AFORE/SIEFORE fee, and nominal or real annual return scenarios.
+
+Beneficiary details are not used in the initial release calculation. Family allocations/assistance, tax, INFONAVIT housing balance, foreign pension coordination, portability, and insurer-specific annuity pricing are excluded unless separately verified and implemented.
+
+## 3. Ley 73
+
+Eligibility screening:
+- First IMSS registration before 1 July 1997.
+- At least 500 credited weeks.
+- Age 60+ for Cesantía or 65 for Vejez.
+- User must meet cessation and rights-conservation requirements; calculator cannot verify IMSS status.
+
+Pension estimate:
+- Use the entered average daily SBC for the last 250 credited contribution weeks.
+- Apply the historical Ley 73 Article 167 basic amount and annual increment table. The first row must reflect the SCJN interpretation: up to 1.00 minimum-wage multiple = 80.00% basic and 0.563% increment; subsequent bands must be aligned with the corrected table.
+- Full increment per 52 weeks beyond 500; 13–26 residual weeks count as half an increment; more than 26 as one increment; fewer than 13 as none.
+- Apply Article 171 age factor: 60=75%, 61=80%, 62=85%, 63=90%, 64=95%, 65=100%.
+- Salary averaging uses the final 250 contribution weeks. A one-number average input is explicitly labelled as a proxy.
+- Do not silently use UMA as the historical wage unit. Salary band and statutory ceiling require legal reference-date handling and should be displayed as assumptions.
+- Family allocations, assistance, aguinaldo, minimum pension interactions, conservation-of-rights determinations, and individualized IMSS adjustments are not included in the initial estimate.
+
+If the legal wage reference required to classify the salary band or cap cannot be reliably established for the selected retirement year, withhold the numerical Ley 73 estimate and explain why rather than guessing.
+
+## 4. Ley 97 and AFORE
+
+Minimum qualifying weeks are year-dependent:
+2026 875; 2027 900; 2028 925; 2029 950; 2030 975; 2031 onward 1,000.
+
+AFORE projection:
+- Separate current RCV balance, future mandatory contributions, and voluntary contributions.
+- Employer retirement contribution: 2%; employee CEAV: 1.125%; employer CEAV rate varies by SBC band and year under the statutory transition table.
+- Cuota Social is included only with a verified amount/effective date and qualifying salary band; otherwise disclose exclusion.
+- Housing/INFONAVIT funds are not included in AFORE RCV balance.
+- Apply a user-selected fee. 2026 SIEFORE Básica fees: 0.54% for Azteca, Banamex, Coppel, Inbursa, Invercap, Principal, Profuturo, SURA and XXI Banorte; 0.52% PENSIONISSSTE. Verify fee schedule at implementation and disclose date.
+- Scenario returns are assumptions, not guarantees. Convert annual return to monthly effective return; state whether nominal or real. Contributions are assumed at month-end.
+- Do not convert AFORE balance to a guaranteed monthly pension. Renta Vitalicia and Retiros Programados require separate official/insurer calculations.
+
+## 5. Pensión Garantizada and Fondo de Pensiones para el Bienestar
+
+Use the Fourth Transitional Article table for transitional qualifying-week years (750–1,000+ columns); do not substitute current Article 170's 1,000+ table for 2026 transitional eligibility. Values require salary band, age and retirement year and must be adjusted only with a verified applicable update.
+
+Fondo de Pensiones para el Bienestar is a separate conditional supplement. Show eligibility information and the verified 2026 reference cap MXN 17,885.85/month only with date/context; never include it automatically in the AFORE balance or pension result.
+
+## 6. Cuota Social data policy
+
+Cuota Social values are adjusted quarterly by INPC. Store the amount, salary band, effective date, and source. If the latest quarter cannot be verified, exclude it from the numerical projection and show a dated disclosure. Never interpolate or invent a quarterly amount.
+
+## 7. AFORE monthly projection
+
+For each month:
+- add month-end mandatory contribution based on applicable statutory rates and SBC;
+- add voluntary contribution;
+- apply effective monthly return;
+- deduct monthly fee using the selected fee schedule.
+Display ending balance and scenario assumptions. Keep RCV and voluntary savings distinct in the breakdown.
+
+## 8. Required validation tests
+
+- Ley 73 registration date before/after 1 July 1997.
+- Ley 73 weeks 499/500; ages 59/60/61/62/63/64/65.
+- Increment boundaries: 12/13/26/27/52 residual weeks.
+- Corrected Article 167 salary-band boundaries.
+- Withhold Ley 73 result if wage reference/cap cannot be verified.
+- Ley 97 qualifying weeks for 2026–2031.
+- AFORE 2026 employer CEAV rates for all eight SBC bands; employer 2% retirement and employee 1.125% CEAV.
+- Fees 0.54% and 0.52%; zero return, positive/negative return, zero contribution, monthly contribution and mobile layout.
+- Cuota Social excluded if unverified; no invented quarterly update.
+- Unique IDs, no JavaScript errors, no mobile horizontal overflow.
+
+## 9. Release gate
+
+Implement and test only on the feature branch. Do not merge to main, publish, or alter the production website until automated tests pass and the user has reviewed the preview and explicitly approved release.
