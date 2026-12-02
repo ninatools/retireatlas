@@ -107,7 +107,7 @@
 </main>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);
+let language="en";\nconst $=id=>document.getElementById(id);
 const IAS=537.13;
 const normalAgeForYear=y=>y<=2026?66+9/12:66+11/12;
 const money=v=>new Intl.NumberFormat(document.documentElement.lang==="pt-PT"?"pt-PT":"en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number.isFinite(v)?v:0);
@@ -134,11 +134,13 @@ function calculate(e){
  const total=past+future;
  const pensionYear=new Date().getFullYear()+Math.floor(retire-age);
  const normalAge=normalAgeForYear(pensionYear);
- const relevant=Math.min(40,total);
- const yearsSince2002=Math.max(0,total-pre);
- const realSalary=salary*Math.pow(1+growth/100,Math.max(0,future)/2);
- const rr=realSalary;
- let base=p2Monthly(rr,Math.min(40,total));
+ const yearsUsed=Math.min(40,total);
+ const futureUsed=Math.min(future,Math.max(0,40-past));
+ const pastUsed=Math.max(0,yearsUsed-futureUsed);
+ const g=growth/100;
+ const futureAverage=futureUsed>0?(Math.abs(g)<1e-9?salary:salary*(Math.pow(1+g,futureUsed)-1)/(futureUsed*g)):salary;
+ const rr=yearsUsed>0?((pastUsed*salary)+(futureUsed*futureAverage))/yearsUsed:salary;
+ let base=p2Monthly(rr,yearsUsed);
  let adjustment=1,monthsEarly=0,personalAge=normalAge;
  let note="Estimate assumes the standard old-age pension route.";
  const startedEarly=$("startedBefore17").value==="yes";
@@ -159,10 +161,13 @@ function calculate(e){
  const savingsIncome=drawRate===0?futureSavings/drawMonths:futureSavings*drawRate/(1-Math.pow(1+drawRate,-drawMonths));
  const eligible=total>=15&&retire>=normalAge;
  let status="";
- if(eligible)status="The inputs meet the basic 15-year contribution and normal-age reference. Actual entitlement depends on your official contribution record and applicable regime.";
+ if(eligible)status=pre>0?"The basic age and contribution-year reference is met. Because your career includes pre-2002 years, the actual P1/P2 calculation may differ materially from this simplified estimate.":"The inputs meet the basic 15-year contribution and normal-age reference. Actual entitlement depends on your official contribution record and applicable regime.";
  else if(total<15)status="The estimate shows fewer than 15 Portuguese contribution years. The standard old-age pension generally requires at least 15 calendar years with registered remuneration (or 144 months under voluntary social insurance).";
  else if(retire<normalAge)status=note;
- $("eligibility").textContent=status;
+ $("eligibility").textContent=language==="pt"?(
+  eligible?(pre>0?"Os dados cumprem os critérios básicos de idade e anos de contribuições. Como a sua carreira inclui anos anteriores a 2002, o cálculo oficial P1/P2 pode diferir significativamente desta estimativa simplificada.":"Os dados cumprem os critérios de referência de 15 anos de contribuições e idade normal. O direito efetivo depende do registo oficial e do regime aplicável.")
+  :total<15?"A estimativa indica menos de 15 anos de contribuições em Portugal. A pensão de velhice do regime geral exige, em regra, pelo menos 15 anos civis com registo de remunerações (ou 144 meses no Seguro Social Voluntário).":"A idade indicada é anterior à idade normal de referência. "+(startedEarly?"Verifique as condições do regime de carreiras muito longas.":"As condições para a reforma antecipada devem ser confirmadas junto da Segurança Social.")
+ ):status;
  $("eligibility").className="status"+(eligible?"":" warn");
  $("publicMonthly").textContent=money(adjusted);
  $("publicAnnual").textContent=money(adjusted*14);
@@ -190,16 +195,16 @@ const translations={
 "Planning estimate only. This independent educational calculator is not the official Segurança Social simulator, a pension statement, tax calculation or financial advice. Portuguese pension calculations depend on your registered annual earnings, contribution history and applicable legal rules. Check your record and official forecast before making decisions.":"Apenas uma estimativa de planeamento. Esta calculadora educativa independente não é o simulador oficial da Segurança Social, uma declaração de pensão, um cálculo fiscal ou aconselhamento financeiro. O cálculo da pensão portuguesa depende das remunerações anuais registadas, da carreira contributiva e das regras legais aplicáveis. Consulte o seu registo e a simulação oficial antes de tomar decisões.",
 "This estimate uses your current monthly salary as a proxy for your recorded career earnings.":"Esta estimativa utiliza o salário mensal atual como aproximação das remunerações registadas ao longo da carreira.",
 "Reference basis: published 2026–2027 rules and 2026 IAS (€537.13). Review official values annually.":"Referência: regras publicadas para 2026–2027 e IAS de 2026 (537,13 €). Confirme os valores oficiais todos os anos.",
-"English":"Inglês","Português (Portugal)":"Português (Portugal)"
+"English":"Inglês","Português (Portugal)":"Português (Portugal)","Language":"Idioma","Select language":"Selecionar idioma","No / Not sure":"Não / Não tenho a certeza","Planning estimate only.":"Apenas uma estimativa de planeamento."
 };
 const select=$("languageSelect");
 function translateNode(node){
  if(node.nodeType===3){const raw=node.nodeValue,t=raw.trim();if(translations[t]){const i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+translations[t]+raw.slice(i+t.length);}}
- else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT","SELECT","OPTION"].includes(node.tagName)){for(const child of [...node.childNodes])translateNode(child);}
+ else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT","SELECT"].includes(node.tagName)){for(const child of [...node.childNodes])translateNode(child);}
 }
 function setLanguage(lang){
- document.documentElement.lang=lang==="pt"?"pt-PT":"en";
- if(lang==="pt"){translateNode(document.body);document.title=translations["Portugal Retirement Calculator"]+" | RetireAtlas";}else{location.reload();return;}
+ language=lang;\n document.documentElement.lang=lang==="pt"?"pt-PT":"en";
+ if(lang==="pt"){translateNode(document.body);document.title=translations["Portugal Retirement Calculator"]+" | RetireAtlas";select.setAttribute("aria-label","Selecionar idioma");}else{location.reload();return;}
 }
 select.addEventListener("change",()=>setLanguage(select.value));
 })();
