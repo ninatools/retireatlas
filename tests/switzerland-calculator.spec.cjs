@@ -17,7 +17,7 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('#outP2').textContent(), /^CHF /);
     assert.match(await page.locator('#outP3').textContent(), /^CHF /);
     assert.match(await page.locator('#outCapital').textContent(), /^CHF /);
-    assert.match(await page.locator('#outAhvAnnual').textContent(), /23,400/);
+    assert.equal((await page.locator('#outAhvAnnual').textContent()).replace(/\\D/g, ''), '23400');
     assert.equal(await page.locator('#scenarioRows tr').count(), 3);
     assert.match(await page.locator('#scenarioRows').innerText(), /63[\s\S]*65[\s\S]*70/);
 
