@@ -16,7 +16,7 @@
 <style>
 :root{--navy:#142b49;--teal:#087f72;--blue:#2563eb;--ink:#17243a;--muted:#637188;--line:#dce5ef;--bg:#f5f7fb;--warning:#fff7e6;--warning-ink:#805500;--danger:#b42318;--radius:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
-header{background:var(--navy);color:#fff;padding:15px 20px}.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none}.brand span{color:#7dd3c7}.nav-note{font-size:.9rem;color:#dbe7f4}
+header{background:var(--navy);color:#fff;padding:15px 20px}.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none}.brand span{color:#7dd3c7}.nav-note{font-size:.9rem;color:#dbe7f4}.nav-tools{display:flex;align-items:center;gap:9px}.language-label{color:#dbe7f4;font-size:.82rem;margin:0}.nav-tools select{width:auto;min-width:105px;padding:7px 9px;border-radius:8px;font-size:.88rem}@media(max-width:520px){.nav-tools{gap:6px;flex-wrap:wrap;justify-content:flex-end}.language-label{font-size:.75rem}.nav-tools select{min-width:88px;padding:6px}}
 main{max-width:1180px;margin:26px auto;padding:0 16px 42px}.hero{margin-bottom:20px}.eyebrow{color:var(--teal);font-weight:750;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:6px 0 10px;letter-spacing:-.04em;color:var(--navy)}.hero p{color:var(--muted);max-width:850px;margin:0}
 .notice{background:var(--warning);color:var(--warning-ink);border:1px solid #f0dca8;border-radius:12px;padding:14px 16px;font-size:.9rem;margin:16px 0 20px}
 .layout{display:grid;grid-template-columns:minmax(285px,410px) minmax(0,1fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(20,43,73,.035);min-width:0}
@@ -34,7 +34,7 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="../">Retire<span>Atlas</span></a><a class="nav-note" href="../#calculators">All retirement calculators</a></div></header>
+<header><div class="nav"><a class="brand" href="../">Retire<span>Atlas</span></a><div class="nav-tools"><label class="language-label" for="languageSelect">Language</label><select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="th">ไทย</option></select><a class="nav-note" href="../#calculators">All retirement calculators</a></div></div></header>
 <main>
 <section class="hero"><div class="eyebrow">Free retirement planning tool · 2026 legal reference</div><h1>Thailand Retirement Calculator</h1><p>Estimate Thai Social Security pension under Sections 33/39 and personal retirement savings. Section 40 old-age benefits are not estimated pending confirmation of current rules. All results are shown in Thai baht (THB).</p></section>
 <div class="notice"><strong>Planning estimate only.</strong> This educational calculator is not an official Social Security Office (SSO) calculator, benefit statement, legal opinion, tax calculation or financial advice. For Sections 33 and 39, the estimate uses the currently published 60-month final-wage formula. The proposed CARE formula is not treated as law until its Ministerial Regulation is officially published and effective. Section 40 old-age benefits are not estimated in this version because current official descriptions conflict on Option 3. Confirm your contribution record and entitlement with the SSO.</div>
@@ -94,6 +94,135 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+const languageSelect=$('languageSelect');
+let currentLanguage='en';
+const originalText=new WeakMap();
+const th={
+'All retirement calculators':'เครื่องคำนวณเกษียณทั้งหมด',
+'Free retirement planning tool · 2026 legal reference':'เครื่องมือวางแผนเกษียณฟรี · อ้างอิงหลักเกณฑ์ปี 2026',
+'Thailand Retirement Calculator':'เครื่องคำนวณวางแผนเกษียณประเทศไทย',
+'Estimate Thai Social Security pension under Sections 33/39 and personal retirement savings. Section 40 old-age benefits are not estimated pending confirmation of current rules. All results are shown in Thai baht (THB).':'ประมาณการเงินบำนาญประกันสังคมมาตรา 33/39 และเงินออมส่วนบุคคลเพื่อการเกษียณ ยังไม่คำนวณสิทธิชราภาพมาตรา 40 จนกว่าจะยืนยันหลักเกณฑ์ที่ใช้บังคับ ผลลัพธ์ทั้งหมดแสดงเป็นเงินบาท (THB)',
+'Planning estimate only.':'เป็นเพียงการประมาณการเพื่อวางแผนเท่านั้น',
+'This educational calculator is not an official Social Security Office (SSO) calculator, benefit statement, legal opinion, tax calculation or financial advice. For Sections 33 and 39, the estimate uses the currently published 60-month final-wage formula. The proposed CARE formula is not treated as law until its Ministerial Regulation is officially published and effective. Section 40 old-age benefits are not estimated in this version because current official descriptions conflict on Option 3. Confirm your contribution record and entitlement with the SSO.':'เครื่องมือนี้จัดทำเพื่อให้ความรู้ ไม่ใช่เครื่องคำนวณอย่างเป็นทางการของสำนักงานประกันสังคม (สปส.) ไม่ใช่หนังสือรับรองสิทธิ ความเห็นทางกฎหมาย การคำนวณภาษี หรือคำแนะนำทางการเงิน สำหรับมาตรา 33 และ 39 ใช้สูตรคำนวณจากค่าจ้างเฉลี่ย 60 เดือนสุดท้ายตามหลักเกณฑ์ที่เผยแพร่ในปัจจุบัน ยังไม่นำสูตร CARE ที่เสนอมาใช้เป็นกฎหมายจนกว่าจะมีกฎกระทรวงประกาศและมีผลใช้บังคับ ส่วนสิทธิชราภาพมาตรา 40 ยังไม่คำนวณในฉบับนี้ เนื่องจากเอกสารทางการที่มีอยู่ให้คำอธิบายสิทธิทางเลือก 3 แตกต่างกัน โปรดตรวจสอบประวัติการส่งเงินสมทบและสิทธิของท่านกับสำนักงานประกันสังคม',
+'Your retirement plan':'แผนเกษียณของคุณ',
+'1. Social Security coverage':'1. สถานะผู้ประกันตนประกันสังคม',
+'Your insured-person section':'มาตราที่คุณเป็นผู้ประกันตน',
+'Section 33 — employee':'มาตรา 33 — ลูกจ้าง',
+'Section 39 — voluntary continuation':'มาตรา 39 — ผู้ประกันตนต่อเนื่องโดยสมัครใจ',
+'Section 40 — self-employed':'มาตรา 40 — อาชีพอิสระ',
+'Your age now':'อายุปัจจุบัน',
+'Planned benefit age':'อายุที่วางแผนรับสิทธิ',
+'Contribution months completed':'จำนวนเดือนที่ส่งเงินสมทบแล้ว',
+'Contribution months completed (Sections 33/39)':'จำนวนเดือนที่ส่งเงินสมทบแล้ว (มาตรา 33/39)',
+'Section 40 contribution months completed':'จำนวนเดือนที่ส่งเงินสมทบมาตรา 40 แล้ว',
+'Additional months you expect to contribute':'จำนวนเดือนที่คาดว่าจะส่งเงินสมทบเพิ่ม',
+'Additional Section 40 contribution months expected':'จำนวนเดือนที่คาดว่าจะส่งเงินสมทบมาตรา 40 เพิ่ม',
+'Additional Sections 33/39 contribution months expected':'จำนวนเดือนที่คาดว่าจะส่งเงินสมทบมาตรา 33/39 เพิ่ม',
+'Your Section 39 wage history during the final 60 months':'ประวัติฐานค่าจ้างมาตรา 39 ในช่วง 60 เดือนสุดท้าย',
+'All 60 months under Section 39':'เป็นมาตรา 39 ตลอด 60 เดือน',
+'A mix of Sections 33 and 39 — I will enter the actual 60-month average':'มีทั้งมาตรา 33 และ 39 — ฉันจะกรอกค่าเฉลี่ยจริง 60 เดือน',
+'The Section 39 insured wage base is THB 4,800/month. Choose mixed only if your final 60 months include contributions under both sections.':'ฐานค่าจ้างผู้ประกันตนมาตรา 39 เท่ากับ 4,800 บาทต่อเดือน เลือกแบบผสมเฉพาะกรณีที่ 60 เดือนสุดท้ายมีการส่งเงินสมทบทั้งมาตรา 33 และ 39',
+'Average pensionable wage for the final 60 months (THB/month)':'ค่าจ้างเฉลี่ยที่ใช้คำนวณบำนาญใน 60 เดือนสุดท้าย (บาท/เดือน)',
+'For Section 33, use your actual average contribution wage over the final 60 months. For a mixed Section 33/39 history, calculate the weighted average from the actual monthly contribution record.':'สำหรับมาตรา 33 ให้ใช้ค่าจ้างเฉลี่ยที่นำส่งเงินจริงใน 60 เดือนสุดท้าย หากมีประวัติผสมมาตรา 33/39 ให้คำนวณค่าเฉลี่ยถ่วงน้ำหนักจากประวัติการส่งเงินสมทบรายเดือนจริง',
+'Will your insured status have ended when you claim?':'เมื่อยื่นขอรับสิทธิ คุณจะสิ้นสุดสถานะผู้ประกันตนแล้วหรือไม่',
+'Yes':'ใช่',
+'No — I expect to remain insured':'ไม่ — คาดว่าจะยังเป็นผู้ประกันตนอยู่',
+'For a Section 33/39 old-age pension, the general entitlement conditions include age 55, at least 180 contribution months and termination of insured status.':'เงื่อนไขทั่วไปของบำนาญชราภาพมาตรา 33/39 ได้แก่ อายุอย่างน้อย 55 ปี ส่งเงินสมทบไม่น้อยกว่า 180 เดือน และสิ้นสุดสถานะผู้ประกันตน',
+'Section 40 contribution option':'ทางเลือกการส่งเงินสมทบมาตรา 40',
+'Option 1 — THB 70/month (no old-age benefit)':'ทางเลือก 1 — 70 บาท/เดือน (ไม่มีสิทธิชราภาพ)',
+'Option 2 — THB 100/month (old-age lump sum)':'ทางเลือก 2 — 100 บาท/เดือน (สิทธิชราภาพ)',
+'Option 3 — THB 300/month (old-age lump sum)':'ทางเลือก 3 — 300 บาท/เดือน (สิทธิชราภาพ)',
+'Will you end Section 40 insured status when claiming?':'คุณจะสิ้นสุดสถานะผู้ประกันตนมาตรา 40 เมื่อยื่นขอรับสิทธิหรือไม่',
+'Average additional old-age savings per contribution month (THB)':'เงินออมชราภาพเพิ่มเติมเฉลี่ยต่อเดือนที่ส่งเงินสมทบ (บาท)',
+'Enter the average amount actually saved in each contribution month. SSO permits additional savings subject to its rules and limits.':'กรอกจำนวนเงินออมเพิ่มเติมเฉลี่ยที่ออมจริงในแต่ละเดือนที่ส่งเงินสมทบ การออมเพิ่มเติมอยู่ภายใต้หลักเกณฑ์และวงเงินของสำนักงานประกันสังคม',
+'2. Personal retirement savings':'2. เงินออมส่วนบุคคลเพื่อการเกษียณ',
+'Current savings and investments (THB)':'เงินออมและเงินลงทุนปัจจุบัน (บาท)',
+'Monthly savings contributions (THB)':'เงินออมที่ลงทุนเพิ่มต่อเดือน (บาท)',
+'Expected annual investment return (%)':'ผลตอบแทนการลงทุนต่อปีที่คาดหวัง (%)',
+'Annual inflation (%)':'อัตราเงินเฟ้อต่อปี (%)',
+'Desired monthly retirement income (THB)':'รายได้ต่อเดือนที่ต้องการหลังเกษียณ (บาท)',
+'Plan through age':'วางแผนค่าใช้จ่ายถึงอายุ',
+'Used to estimate a level monthly withdrawal from personal savings.':'ใช้ประมาณการถอนเงินจากเงินออมส่วนบุคคลเป็นจำนวนเท่ากันทุกเดือน',
+'Calculate my estimate':'คำนวณประมาณการ',
+'Reset':'เริ่มใหม่',
+'Your estimated retirement income':'ประมาณการรายได้หลังเกษียณของคุณ',
+'Estimated monthly SSO pension':'ประมาณการบำนาญประกันสังคมต่อเดือน',
+'Estimated Section 40 old-age lump sum':'สิทธิชราภาพมาตรา 40 โดยประมาณ (เงินก้อน)',
+'Monthly income from personal savings':'รายได้ต่อเดือนจากเงินออมส่วนบุคคล',
+'Total estimated monthly income':'รายได้รวมต่อเดือนโดยประมาณ',
+'Monthly surplus / shortfall vs goal':'เงินส่วนเกิน / เงินที่ยังขาดต่อเดือนเมื่อเทียบกับเป้าหมาย',
+'Enter your details and calculate to see an estimate.':'กรอกข้อมูลแล้วกดคำนวณเพื่อดูผลประมาณการ',
+'Income and savings breakdown':'รายละเอียดรายได้และเงินออม',
+'Your results will appear here.':'ผลการคำนวณจะแสดงที่นี่',
+'Personal savings withdrawals are modelled as a level monthly withdrawal in today\'s money over the selected retirement period, assuming no further investment growth after retirement. The tax treatment of pensions and investments is not calculated.':'การถอนเงินออมส่วนบุคคลจำลองเป็นการถอนจำนวนเท่ากันทุกเดือน โดยแสดงมูลค่าเป็นเงินปัจจุบันตลอดช่วงเกษียณที่เลือก และสมมติว่าไม่มีผลตอบแทนจากการลงทุนเพิ่มเติมหลังเกษียณ เครื่องมือนี้ไม่ได้คำนวณภาษีจากบำนาญหรือเงินลงทุน',
+'How the estimate works':'หลักการคำนวณประมาณการ',
+'Sections 33 and 39:':'มาตรา 33 และ 39:',
+'The currently published SSO formula is 20% of the average wage over the final 60 months used for contributions when at least 180 contribution months have been completed, plus 1.5 percentage points for each complete 12-month period above 180. General entitlement also requires age 55 and termination of insured status. This page does not calculate the old-age lump sum for fewer than 180 months.':'สูตรที่สำนักงานประกันสังคมเผยแพร่ในปัจจุบัน คือ 20% ของค่าจ้างเฉลี่ย 60 เดือนสุดท้ายที่ใช้ส่งเงินสมทบ เมื่อส่งเงินสมทบครบอย่างน้อย 180 เดือน และเพิ่มอีก 1.5 จุดเปอร์เซ็นต์ต่อทุก 12 เดือนเต็มที่ส่งเกิน 180 เดือน เงื่อนไขทั่วไปยังต้องมีอายุ 55 ปีและสิ้นสุดสถานะผู้ประกันตน หน้านี้ไม่คำนวณเงินบำเหน็จกรณีส่งเงินสมทบน้อยกว่า 180 เดือน',
+'Section 40:':'มาตรา 40:',
+'Option 1 has no old-age benefit. Section 40 old-age benefits are not calculated in this version. The SSO citizen guide describes Options 2 and 3 as lump-sum benefits, while the Ministry of Labour’s 18 January 2026 announcement describes Option 3 as a pension. The current payment formula and effect of subsequent legal amendments must be reconciled against the operative Royal Decree and SSO regulations before a reliable estimate can be published.':'ทางเลือก 1 ไม่มีสิทธิประโยชน์ชราภาพ ฉบับนี้ยังไม่คำนวณสิทธิชราภาพมาตรา 40 เนื่องจากคู่มือประชาชนของสำนักงานประกันสังคมอธิบายทางเลือก 2 และ 3 เป็นเงินก้อน ขณะที่ประกาศกระทรวงแรงงานวันที่ 18 มกราคม 2026 เรียกสิทธิทางเลือก 3 ว่าเป็นบำนาญ จำเป็นต้องตรวจสอบสูตรการจ่ายเงินตามพระราชกฤษฎีกาและระเบียบสำนักงานประกันสังคมที่มีผลใช้บังคับก่อนเผยแพร่ตัวเลขประมาณการ',
+'Personal savings:':'เงินออมส่วนบุคคล:',
+'Future value is projected using monthly contributions and the annual return assumption. The projected balance is converted to today\'s baht using the inflation assumption, then spread evenly over the years from retirement age to your plan-through age.':'คำนวณมูลค่าเงินออมในอนาคตจากเงินลงทุนรายเดือนและผลตอบแทนต่อปีที่กำหนด จากนั้นปรับมูลค่าเป็นเงินบาทปัจจุบันด้วยอัตราเงินเฟ้อ และเฉลี่ยเป็นรายเดือนตลอดช่วงอายุเกษียณจนถึงอายุที่วางแผนไว้',
+'CARE:':'CARE:',
+'The proposed CARE method is not used as the current-law result. It requires official implementation details and a complete contribution/wage history. The calculator will be updated when the regulation is published and effective.':'ยังไม่นำวิธี CARE ที่เสนอมาใช้เป็นผลคำนวณตามกฎหมายปัจจุบัน เนื่องจากต้องรอรายละเอียดการบังคับใช้ทางการและประวัติการส่งเงินสมทบ/ค่าจ้างที่ครบถ้วน จะปรับปรุงเครื่องคำนวณเมื่อกฎระเบียบประกาศและมีผลใช้บังคับ',
+'Official sources and important limitations':'แหล่งข้อมูลทางการและข้อจำกัดสำคัญ',
+'Social Security Office — old-age pension and gratuity rules (Sections 33/39)':'สำนักงานประกันสังคม — หลักเกณฑ์บำนาญและบำเหน็จชราภาพ (มาตรา 33/39)',
+'Social Security Office — Section 40 old-age benefit conditions and amounts (citizen guide)':'สำนักงานประกันสังคม — เงื่อนไขและจำนวนเงินสิทธิชราภาพมาตรา 40 (คู่มือประชาชน)',
+'Ministry of Labour — Section 40 benefit changes announced 18 January 2026':'กระทรวงแรงงาน — ประกาศการเปลี่ยนแปลงสิทธิประโยชน์มาตรา 40 วันที่ 18 มกราคม 2026',
+'Social Security Office — eSelf manual, including Section 39 wage base and pension calculation notes':'สำนักงานประกันสังคม — คู่มือ eSelf รวมถึงฐานค่าจ้างมาตรา 39 และคำอธิบายการคำนวณบำนาญ',
+'Government citizen guide — Section 40 old-age benefit application':'คู่มือประชาชนภาครัฐ — การยื่นขอรับสิทธิชราภาพมาตรา 40',
+'Social Security Office — CARE formula technical specification (draft implementation reference; not treated as current law)':'สำนักงานประกันสังคม — เอกสารข้อกำหนดทางเทคนิคสูตร CARE (เอกสารอ้างอิงร่างการดำเนินงาน ยังไม่ถือเป็นกฎหมายปัจจุบัน)',
+'Thai Government — Cabinet approval in principle of the CARE draft regulation':'รัฐบาลไทย — คณะรัฐมนตรีเห็นชอบในหลักการร่างกฎกระทรวง CARE',
+'Official materials currently differ in their description of Section 40 Option 3: the SSO citizen guide describes an old-age lump sum, while the Ministry of Labour announcement dated 18 January 2026 calls it a pension. For this reason, this calculator does not estimate Section 40 old-age benefits until the operative legal text and payment formula are confirmed. Contact the SSO at 1506 for an individual entitlement statement.':'เอกสารทางการในปัจจุบันอธิบายสิทธิทางเลือก 3 ของมาตรา 40 ไม่ตรงกัน โดยคู่มือประชาชนของสำนักงานประกันสังคมระบุเป็นเงินบำเหน็จชราภาพ ขณะที่ประกาศกระทรวงแรงงานวันที่ 18 มกราคม 2026 เรียกว่าเป็นบำนาญ เครื่องคำนวณนี้จึงยังไม่ประมาณการสิทธิชราภาพมาตรา 40 จนกว่าจะยืนยันข้อความกฎหมายและสูตรการจ่ายเงินที่มีผลใช้บังคับได้ โปรดติดต่อสำนักงานประกันสังคมที่สายด่วน 1506 เพื่อตรวจสอบสิทธิรายบุคคล',
+'RetireAtlas · Educational retirement planning tools · ':'RetireAtlas · เครื่องมือวางแผนเกษียณเพื่อการศึกษา · ',
+'Privacy Policy':'นโยบายความเป็นส่วนตัว',
+'Terms of Use':'เงื่อนไขการใช้งาน',
+'Language':'ภาษา',
+'Age':'อายุ',
+'Planned benefit age':'อายุที่วางแผนรับสิทธิ',
+'Contribution months completed':'จำนวนเดือนที่ส่งเงินสมทบแล้ว',
+'Additional contribution months':'จำนวนเดือนที่ส่งเงินสมทบเพิ่ม',
+'Plan-through age':'วางแผนถึงอายุ',
+'Current savings':'เงินออมปัจจุบัน',
+'Monthly savings':'เงินออมรายเดือน',
+'Annual return':'ผลตอบแทนต่อปี',
+'Inflation':'เงินเฟ้อ',
+'Monthly income goal':'เป้าหมายรายได้ต่อเดือน',
+'Coverage':'ประเภทประกันสังคม',
+'Projected contribution months':'จำนวนเดือนส่งเงินสมทบรวมตามแผน',
+'Monthly pension':'บำนาญรายเดือน',
+'No Section 40 old-age benefit':'ไม่มีสิทธิชราภาพมาตรา 40',
+'Section 40 old-age benefit — not estimated':'สิทธิชราภาพมาตรา 40 — ยังไม่ประมาณการ',
+'Projected personal savings at retirement (today’s THB)':'เงินออมส่วนบุคคลที่คาดการณ์ ณ วันเกษียณ (มูลค่าเงินบาทปัจจุบัน)',
+'Estimated personal-savings withdrawal':'เงินถอนจากเงินออมส่วนบุคคลโดยประมาณ',
+'Desired monthly retirement income':'รายได้ต่อเดือนที่ต้องการหลังเกษียณ',
+'This is an educational projection, not a guaranteed benefit.':'นี่เป็นเพียงการประมาณการเพื่อการศึกษา ไม่ใช่สิทธิประโยชน์ที่รับประกัน',
+'Your estimated monthly income is at or above your stated goal. ':'รายได้ต่อเดือนโดยประมาณของคุณเท่ากับหรือสูงกว่าเป้าหมายที่ระบุไว้ ',
+'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing. ':'รายได้ต่อเดือนโดยประมาณของคุณต่ำกว่าเป้าหมายที่ระบุไว้ ควรพิจารณาปรับเงินออม ระยะเวลาส่งเงินสมทบ หรืออายุเกษียณ ',
+'Section 40 old-age benefits are not estimated and are not included in monthly income. ':'ยังไม่ประมาณการสิทธิชราภาพมาตรา 40 และไม่รวมไว้ในรายได้รายเดือน ',
+'Pension rate: ':'อัตราบำนาญ: ',
+'Final 60-month average wage used: ':'ใช้ค่าจ้างเฉลี่ย 60 เดือนสุดท้าย: ',
+'The general monthly-pension conditions are not all met in this scenario: age 55 or older, at least 180 contribution months, and terminated insured status.':'กรณีนี้ยังไม่ครบเงื่อนไขทั่วไปของบำนาญรายเดือน ได้แก่ อายุอย่างน้อย 55 ปี ส่งเงินสมทบไม่น้อยกว่า 180 เดือน และสิ้นสุดสถานะผู้ประกันตน',
+'A possible old-age lump sum for fewer than 180 months is not estimated because the exact contribution and credited-return record is required.':'ยังไม่ประมาณการเงินบำเหน็จกรณีส่งเงินสมทบน้อยกว่า 180 เดือน เนื่องจากต้องใช้ประวัติการส่งเงินสมทบและผลตอบแทนที่ได้รับจริง',
+'Section 40 Option 1 does not include an old-age benefit.':'มาตรา 40 ทางเลือก 1 ไม่มีสิทธิประโยชน์ชราภาพ',
+'No Section 40 old-age amount is calculated in this version because current official materials describe Option 3 differently (lump sum in the SSO citizen guide; pension in the Ministry of Labour announcement dated 18 January 2026).':'ฉบับนี้ยังไม่คำนวณสิทธิชราภาพมาตรา 40 เนื่องจากเอกสารทางการอธิบายทางเลือก 3 แตกต่างกัน (คู่มือ สปส. ระบุเป็นเงินก้อน ส่วนประกาศกระทรวงแรงงานวันที่ 18 มกราคม 2026 ระบุเป็นบำนาญ)',
+'Confirm the operative legal rules, contribution history and individual entitlement with SSO before relying on an estimate.':'โปรดยืนยันหลักเกณฑ์กฎหมายที่มีผลใช้บังคับ ประวัติการส่งเงินสมทบ และสิทธิรายบุคคลกับสำนักงานประกันสังคมก่อนนำตัวเลขไปใช้'
+};
+function translateNode(node){
+ if(!originalText.has(node))originalText.set(node,node.nodeValue);
+ const original=originalText.get(node);
+ node.nodeValue=currentLanguage==='th'?(th[original]??original):original;
+}
+function applyLanguage(){
+ currentLanguage=languageSelect.value;
+ document.documentElement.lang=currentLanguage;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode())translateNode(node);
+ document.title=currentLanguage==='th'?'เครื่องคำนวณวางแผนเกษียณประเทศไทย | RetireAtlas':'Thailand Retirement Calculator: Social Security & Savings | RetireAtlas';
+ const desc=currentLanguage==='th'?'ประมาณการบำนาญประกันสังคมมาตรา 33/39 และเงินออมส่วนบุคคลเพื่อการเกษียณ':'Estimate Thai Social Security Sections 33/39 pension and personal retirement savings with clearly stated assumptions.';
+ document.querySelector('meta[name="description"]').content=desc;
+}
+languageSelect.addEventListener('change',applyLanguage);
+
 const form=$('calcForm'),scheme=$('scheme'),error=$('error');
 const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const show=(id,on)=>$(id).hidden=!on;
@@ -176,6 +305,7 @@ $('s40option').addEventListener('change',()=>show('s40ExtraField',false));
 form.addEventListener('submit',calc);
 form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';},0));
 syncFields();
+applyLanguage();
 })();
 </script>
 </body></html>
