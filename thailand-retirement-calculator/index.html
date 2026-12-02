@@ -49,7 +49,7 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 <div class="field"><label id="futureMonthsLabel" for="futureMonths">Additional months you expect to contribute</label><input id="futureMonths" type="number" min="0" max="600" step="1" value="36"></div>
 <div class="field full" id="s39HistoryField" hidden><label for="s39History">Your Section 39 wage history during the final 60 months</label><select id="s39History"><option value="all39">All 60 months under Section 39</option><option value="mixed">A mix of Sections 33 and 39 — I will enter the actual 60-month average</option></select><p class="hint">The Section 39 insured wage base is THB 4,800/month. Choose mixed only if your final 60 months include contributions under both sections.</p></div><div class="field full" id="wageFields"><label for="avgWage">Average pensionable wage for the final 60 months (THB/month)</label><input id="avgWage" type="number" min="0" max="1000000" step="100" value="17500"><p class="hint">For Section 33, use your actual average contribution wage over the final 60 months. For a mixed Section 33/39 history, calculate the weighted average from the actual monthly contribution record.</p></div>
 <div class="field full" id="ceasedFields"><label for="ceased">Will your insured status have ended when you claim?</label><select id="ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select><p class="hint">For a Section 33/39 old-age pension, the general entitlement conditions include age 55, at least 180 contribution months and termination of insured status.</p></div>
-<div class="field full" id="s40Fields" hidden><label for="s40option">Section 40 contribution option</label><select id="s40option"><option value="1">Option 1 — THB 70/month (no old-age benefit)</option><option value="2">Option 2 — THB 100/month (old-age lump sum)</option><option value="3">Option 3 — THB 300/month (old-age lump sum)</option></select></div>
+<div class="field full" id="s40Fields" hidden><label for="s40option">Section 40 contribution option</label><select id="s40option"><option value="1">Option 1 — THB 70/month (no old-age benefit)</option><option value="2">Option 2 — THB 100/month (old-age benefit; not estimated)</option><option value="3">Option 3 — THB 300/month (old-age benefit; not estimated)</option></select></div>
 <div class="field full" id="s40CeasedField" hidden><label for="s40Ceased">Will you end Section 40 insured status when claiming?</label><select id="s40Ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select></div><div class="field full" id="s40ExtraField" hidden><label for="s40Extra">Average additional old-age savings per contribution month (THB)</label><input id="s40Extra" type="number" min="0" max="1000" step="10" value="0"><p class="hint">Enter the average amount actually saved in each contribution month. SSO permits additional savings subject to its rules and limits.</p></div>
 </div></div>
 <div class="section"><h3>2. Personal retirement savings</h3><div class="grid">
@@ -129,8 +129,8 @@ const th={
 'For a Section 33/39 old-age pension, the general entitlement conditions include age 55, at least 180 contribution months and termination of insured status.':'เงื่อนไขทั่วไปของบำนาญชราภาพมาตรา 33/39 ได้แก่ อายุอย่างน้อย 55 ปี ส่งเงินสมทบไม่น้อยกว่า 180 เดือน และสิ้นสุดสถานะผู้ประกันตน',
 'Section 40 contribution option':'ทางเลือกการส่งเงินสมทบมาตรา 40',
 'Option 1 — THB 70/month (no old-age benefit)':'ทางเลือก 1 — 70 บาท/เดือน (ไม่มีสิทธิชราภาพ)',
-'Option 2 — THB 100/month (old-age lump sum)':'ทางเลือก 2 — 100 บาท/เดือน (สิทธิชราภาพ)',
-'Option 3 — THB 300/month (old-age lump sum)':'ทางเลือก 3 — 300 บาท/เดือน (สิทธิชราภาพ)',
+'Option 2 — THB 100/month (old-age benefit; not estimated)':'ทางเลือก 2 — 100 บาท/เดือน (สิทธิชราภาพ ยังไม่ประมาณการ)',
+'Option 3 — THB 300/month (old-age benefit; not estimated)':'ทางเลือก 3 — 300 บาท/เดือน (สิทธิชราภาพ ยังไม่ประมาณการ)',
 'Will you end Section 40 insured status when claiming?':'คุณจะสิ้นสุดสถานะผู้ประกันตนมาตรา 40 เมื่อยื่นขอรับสิทธิหรือไม่',
 'Average additional old-age savings per contribution month (THB)':'เงินออมชราภาพเพิ่มเติมเฉลี่ยต่อเดือนที่ส่งเงินสมทบ (บาท)',
 'Enter the average amount actually saved in each contribution month. SSO permits additional savings subject to its rules and limits.':'กรอกจำนวนเงินออมเพิ่มเติมเฉลี่ยที่ออมจริงในแต่ละเดือนที่ส่งเงินสมทบ การออมเพิ่มเติมอยู่ภายใต้หลักเกณฑ์และวงเงินของสำนักงานประกันสังคม',
@@ -146,7 +146,7 @@ const th={
 'Reset':'เริ่มใหม่',
 'Your estimated retirement income':'ประมาณการรายได้หลังเกษียณของคุณ',
 'Estimated monthly SSO pension':'ประมาณการบำนาญประกันสังคมต่อเดือน',
-'Estimated Section 40 old-age lump sum':'สิทธิชราภาพมาตรา 40 โดยประมาณ (เงินก้อน)',
+'Section 40 old-age benefit — not estimated':'สิทธิชราภาพมาตรา 40 — ยังไม่ประมาณการ',
 'Monthly income from personal savings':'รายได้ต่อเดือนจากเงินออมส่วนบุคคล',
 'Total estimated monthly income':'รายได้รวมต่อเดือนโดยประมาณ',
 'Monthly surplus / shortfall vs goal':'เงินส่วนเกิน / เงินที่ยังขาดต่อเดือนเมื่อเทียบกับเป้าหมาย',
@@ -238,13 +238,13 @@ const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const show=(id,on)=>$(id).hidden=!on;
 function syncFields(){
  const s=scheme.value,is40=s==='40';
- show('wageFields',!is40);show('s39HistoryField',s==='39');show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',is40);show('s40ExtraField',false);
+ show('wageFields',!is40);show('s39HistoryField',s==='39');show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',false);show('s40ExtraField',false);
   $('monthsLabel').textContent=is40?'Section 40 contribution months completed':'Contribution months completed (Sections 33/39)';
  $('futureMonthsLabel').textContent=is40?'Additional Section 40 contribution months expected':'Additional Sections 33/39 contribution months expected';
  const wageInput=$('avgWage');const fixed39=s==='39'&&$('s39History').value==='all39';wageInput.disabled=fixed39;if(fixed39)wageInput.value='4800';else if(s==='33'&&wageInput.value==='4800')wageInput.value='17500';
  $('retireAge').min=is40?'60':'55';
  $('retireAge').value=is40?Math.max(60,Number($('retireAge').value)):Math.max(55,Number($('retireAge').value));
- $('benefitLabel').textContent=is40?'Estimated Section 40 old-age lump sum':'Estimated monthly SSO pension';
+ $('benefitLabel').textContent=is40?'Section 40 old-age benefit — not estimated':'Estimated monthly SSO pension';
 }
 function calc(e){
  if(e)e.preventDefault();
