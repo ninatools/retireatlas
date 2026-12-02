@@ -32,10 +32,29 @@ const assert = require('node:assert/strict');
   await page.locator('#calcForm button[type="submit"]').click();
   assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
   assert.match(await page.locator('#breakdown').innerText(), /ไม่มีสิทธิชราภาพมาตรา 40/);
+
   await page.locator('#s40option').selectOption('2');
+  assert.equal(await page.locator('#s40ExtraField').isVisible(), true);
+  await page.locator('#s40Extra').fill('100');
+  await page.locator('#s40Ceased').selectOption('no');
   await page.locator('#calcForm button[type="submit"]').click();
-  assert.match(await page.locator('#breakdown').innerText(), /สิทธิชราภาพมาตรา 40 — ยังไม่ประมาณการ/);
-  assert.match(await page.locator('#status').innerText(), /ไม่รวมไว้ในรายได้รายเดือน/);
+  assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
+  assert.match(await page.locator('#breakdown').innerText(), /ยังไม่เข้าเงื่อนไขการขอรับ/);
+
+  await page.locator('#s40Ceased').selectOption('yes');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#benefitValue').innerText(), /฿31,950/);
+  assert.match(await page.locator('#breakdown').innerText(), /ไม่รวมผลตอบแทนรายปี/);
+  assert.match(await page.locator('#status').innerText(), /ไม่รวมในรายได้รายเดือน/);
+
+  await page.locator('#s40option').selectOption('3');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#benefitValue').innerText(), /฿63,250/);
+  assert.match(await page.locator('#breakdown').innerText(), /10,000 บาท/);
+
+  await page.locator('#s40option').selectOption('1');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
 
   await page.locator('#age').fill('17');
   await page.locator('#calcForm button[type="submit"]').click();
