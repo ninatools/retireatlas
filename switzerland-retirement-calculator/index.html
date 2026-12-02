@@ -76,6 +76,10 @@
 <tr><th>Combined annual pension income (AHV 13 payments + Pillar 2 12 payments)</th><td id="outCombinedAnnual">—</td></tr>
 </tbody></table>
 <p class="foot" id="outYears"></p>
+<h3>Capital comparison by retirement age</h3>
+<p class="foot">These scenarios project Pillar 2 and Pillar 3 capital only, assuming the same annual contributions and return assumptions continue until each age. AHV amounts are not compared because early/late claim adjustments and your personal AHV forecast must be entered separately for each claim age.</p>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>Age</th><th>Years projected</th><th>Pillar 2 capital</th><th>Pillar 3 capital</th><th>Total capital</th><th>Indicative Pillar 2 annual pension*</th></tr></thead><tbody id="scenarioRows"></tbody></table></div>
+<p class="foot">*Illustrative only: projected Pillar 2 capital multiplied by your selected conversion rate. Actual conversion rates may differ by pension fund and by mandatory / extra-mandatory share.</p>
 <p class="foot">Pillar 3 balances are shown as projected capital, not converted into guaranteed monthly income. Taxes, inflation, fees, survivor benefits, spouse pension caps, AHV early/late adjustment factors and individual pension-fund rules are not modelled.</p>
 </section>
 <section class="panel">
@@ -116,8 +120,17 @@ $('calcForm').addEventListener('submit',function(e){
  const p2=future(Number($('p2Balance').value),Number($('p2Annual').value),Number($('p2Return').value),years);
  const p3a=future(Number($('p3aBalance').value),Number($('p3aAnnual').value),Number($('p3aReturn').value),years);
  const p3b=future(Number($('p3bBalance').value),Number($('p3bAnnual').value),Number($('p3bReturn').value),years);
- const p2Annual=p2*Number($('p2Conversion').value)/100;
+ const conversion=Number($('p2Conversion').value);
+ const p2Annual=p2*conversion/100;
  const ahvAnnual=ahv*13;
+ const scenarioAges=[63,65,70];
+ $('scenarioRows').innerHTML=scenarioAges.map(target=>{
+   const n=Math.max(0,target-age);
+   const s2=future(Number($('p2Balance').value),Number($('p2Annual').value),Number($('p2Return').value),n);
+   const s3a=future(Number($('p3aBalance').value),Number($('p3aAnnual').value),Number($('p3aReturn').value),n);
+   const s3b=future(Number($('p3bBalance').value),Number($('p3bAnnual').value),Number($('p3bReturn').value),n);
+   return '<tr><td>'+target+'</td><td>'+n+'</td><td>'+money(s2)+'</td><td>'+money(s3a+s3b)+'</td><td>'+money(s2+s3a+s3b)+'</td><td>'+money(s2*conversion/100)+'</td></tr>';
+ }).join('');
  $('outP2').textContent=money(p2);
  $('outP3').textContent=money(p3a+p3b);
  $('outCapital').textContent=money(p2+p3a+p3b);
