@@ -76,7 +76,7 @@ Use the 330-cell table enacted in the Fourth Transitional Article of the 16 Dece
 - 2029: 950 through 1,200+
 - 2030: 975 through 1,225+
 
-The eleven monetary columns are the same enacted sequence in the salary/age matrix; the applicable year row determines which actual week count maps to each column. For 2031 onward, use the current Article 170 table, whose qualifying columns run from 1,000 to 1,250+; do not extend the transitional year schedule beyond 2030.
+The eleven monetary columns are the same enacted sequence in the salary/age matrix; the applicable year row determines which actual week count maps to each column. For 2031 onward, use the current Article 170 table, whose qualifying columns run from 1,000 to 1,250+; do not extend the transitional year schedule beyond 2030. The two statutory matrices are not perfectly identical: for the 2.00–2.99 UMA band, age 61, first 1,000-week column, the Fourth Transitional Article table states MXN 3,467, while the current Article 170 table states MXN 3,457. This is a difference between the two published statutory tables, not a transcription error to be silently harmonized. Use MXN 3,467 for the applicable 2021–2030 transitional column mapping and MXN 3,457 for the 2031+ Article 170 mapping.
 
 ### Salary band and inflation handling
 
