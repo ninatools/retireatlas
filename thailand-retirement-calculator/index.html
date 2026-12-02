@@ -47,10 +47,10 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 <div class="field"><label for="retireAge">Planned benefit age</label><input id="retireAge" type="number" min="40" max="100" value="60"></div>
 <div class="field"><label for="months">Contribution months completed</label><input id="months" type="number" min="0" max="720" step="1" value="177"></div>
 <div class="field"><label for="futureMonths">Additional months you expect to contribute</label><input id="futureMonths" type="number" min="0" max="600" step="1" value="36"></div>
-<div class="field full" id="wageFields"><label for="avgWage">Estimated average pensionable wage for the final 60 months (THB/month)</label><input id="avgWage" type="number" min="0" max="1000000" step="100" value="17500"><p class="hint">Use the actual average from your SSO contribution record if available. For Section 39, the insured wage base is generally THB 4,800. If your final 60 months include both Sections 33 and 39, enter the actual 60-month average rather than assuming one section's wage applies throughout.</p></div>
+<div class="field full" id="s39HistoryField" hidden><label for="s39History">Your Section 39 wage history during the final 60 months</label><select id="s39History"><option value="all39">All 60 months under Section 39</option><option value="mixed">A mix of Sections 33 and 39 — I will enter the actual 60-month average</option></select><p class="hint">The Section 39 insured wage base is THB 4,800/month. Choose mixed only if your final 60 months include contributions under both sections.</p></div><div class="field full" id="wageFields"><label for="avgWage">Average pensionable wage for the final 60 months (THB/month)</label><input id="avgWage" type="number" min="0" max="1000000" step="100" value="17500"><p class="hint">For Section 33, use your actual average contribution wage over the final 60 months. For a mixed Section 33/39 history, calculate the weighted average from the actual monthly contribution record.</p></div>
 <div class="field full" id="ceasedFields"><label for="ceased">Will your insured status have ended when you claim?</label><select id="ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select><p class="hint">For a Section 33/39 old-age pension, the general entitlement conditions include age 55, at least 180 contribution months and termination of insured status.</p></div>
 <div class="field full" id="s40Fields" hidden><label for="s40option">Section 40 contribution option</label><select id="s40option"><option value="1">Option 1 — THB 70/month (no old-age benefit)</option><option value="2">Option 2 — THB 100/month (old-age lump sum)</option><option value="3">Option 3 — THB 300/month (old-age lump sum)</option></select></div>
-<div class="field full" id="s40CeasedField" hidden><label for="s40Ceased">Will you end Section 40 insured status when claiming?</label><select id="s40Ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select></div><div class="field full" id="s40ExtraField" hidden><label for="s40Extra">Additional voluntary old-age savings (THB/month)</label><input id="s40Extra" type="number" min="0" max="1000" step="10" value="0"><p class="hint">For Section 40 Options 2 and 3, additional savings are subject to SSO rules and limits.</p></div>
+<div class="field full" id="s40CeasedField" hidden><label for="s40Ceased">Will you end Section 40 insured status when claiming?</label><select id="s40Ceased"><option value="yes" selected>Yes</option><option value="no">No — I expect to remain insured</option></select></div><div class="field full" id="s40ExtraField" hidden><label for="s40Extra">Average additional old-age savings per contribution month (THB)</label><input id="s40Extra" type="number" min="0" max="1000" step="10" value="0"><p class="hint">Enter the average amount actually saved in each contribution month. SSO permits additional savings subject to its rules and limits.</p></div>
 </div></div>
 <div class="section"><h3>2. Personal retirement savings</h3><div class="grid">
 <div class="field"><label for="savings">Current savings and investments (THB)</label><input id="savings" type="number" min="0" max="1000000000" value="500000"></div>
@@ -97,7 +97,8 @@ const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const show=(id,on)=>$(id).hidden=!on;
 function syncFields(){
  const s=scheme.value,is40=s==='40';
- show('wageFields',!is40);show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',is40);show('s40ExtraField',is40&&$('s40option').value!=='1');
+ show('wageFields',!is40);show('s39HistoryField',s==='39');show('ceasedFields',!is40);show('s40Fields',is40);show('s40CeasedField',is40);show('s40ExtraField',is40&&$('s40option').value!=='1');
+ const wageInput=$('avgWage');const fixed39=s==='39'&&$('s39History').value==='all39';wageInput.disabled=fixed39;if(fixed39)wageInput.value='4800';else if(s==='33'&&wageInput.value==='4800')wageInput.value='17500';
  $('retireAge').min=is40?'60':'55';
  $('retireAge').value=is40?Math.max(60,Number($('retireAge').value)):Math.max(55,Number($('retireAge').value));
  $('benefitLabel').textContent=is40?'Estimated Section 40 old-age lump sum':'Estimated monthly SSO pension';
@@ -135,16 +136,13 @@ function calc(e){
    if(option==='1'){benefit=0;benefitType='No Section 40 old-age benefit';notes.push('Section 40 Option 1 does not include an old-age benefit.');}
    else{
      if(!Number.isFinite(extra)||extra<0||extra>1000){error.textContent='Additional Section 40 savings must be between THB 0 and THB 1,000 per month.';error.style.display='block';return;}
-     benefitType='Estimated old-age lump sum';
+     benefitType='Estimated old-age lump sum (before SSO annual returns)';
      if(retire>=60&&$('s40Ceased').value==='yes'){
-       const monthlyBase=(option==='2'?50:150)+extra;
-       const monthlyRate=Math.pow(1+rate,1/12)-1;
-       const accumulation=Math.abs(monthlyRate)<1e-10?totalMonths:(Math.pow(1+monthlyRate,totalMonths)-1)/monthlyRate;
        const base=(option==='2'?50:150)*totalMonths;
-       benefit=monthlyBase*accumulation;
+       benefit=base+extra*totalMonths;
        if(option==='3'&&totalMonths>=180)benefit+=10000;
        notes.push('Illustrative base old-age amount: '+money(base)+'.');
-       notes.push('Additional savings and assumed return are estimates, not the SSO credited-return calculation.');
+       notes.push('Additional savings are added without estimating SSO annual returns. Actual credited returns are set by SSO and are not forecast here.');
        if(option==='3')notes.push(totalMonths>=180?'Includes the published THB 10,000 additional benefit for 180 or more contribution months.':'The additional THB 10,000 Option 3 benefit is not included because 180 months have not been reached.');
      }else{
        benefit=0;notes.push('Section 40 old-age benefit generally requires age 60 and ending Section 40 insured status.');
@@ -176,7 +174,7 @@ function calc(e){
  $('status').className='status'+(gap<0?' warning':'');
  $('status').textContent=gap>=0?'Your estimated monthly income is at or above your stated goal. This is an educational projection, not a guaranteed benefit.':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing.';
 }
-scheme.addEventListener('change',syncFields);
+scheme.addEventListener('change',syncFields);$('s39History').addEventListener('change',syncFields);
 $('s40option').addEventListener('change',()=>show('s40ExtraField',scheme.value==='40'&&$('s40option').value!=='1'));
 form.addEventListener('submit',calc);
 form.addEventListener('reset',()=>setTimeout(()=>{syncFields();$('benefitValue').textContent='—';$('drawValue').textContent='—';$('totalValue').textContent='—';$('gapValue').textContent='—';$('breakdown').innerHTML='<div class="small">Your results will appear here.</div>';$('status').textContent='Enter your details and calculate to see an estimate.';},0));
