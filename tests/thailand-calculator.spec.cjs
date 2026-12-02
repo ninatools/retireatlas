@@ -30,6 +30,11 @@ const assert = require('node:assert/strict');
   assert.match(await page.locator('#benefitValue').innerText(), /฿0/);
   assert.match(await page.locator('#breakdown').innerText(), /ยังไม่ประมาณการ/);
 
+  await page.locator('#age').fill('17');
+  await page.locator('#calcForm button[type="submit"]').click();
+  assert.match(await page.locator('#error').innerText(), /อายุ ต้องอยู่ระหว่าง 18 และ 100/);
+  await page.locator('#age').fill('48');
+
   await page.locator('#languageSelect').selectOption('en');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.equal(await page.locator('h1').innerText(), 'Thailand Retirement Calculator');
