@@ -1,13 +1,15 @@
 name: Calculator language switcher tests
 on:
   push:
-    branches: [feature/calculator-language-switchers, ui/native-language-selectors, feature/portugal-retirement-calculator]
+    branches: [feature/calculator-language-switchers, ui/native-language-selectors, feature/portugal-retirement-calculator, feature/spain-retirement-calculator]
   pull_request:
     paths:
       - 'germany-retirement-calculator/**'
       - 'france-retirement-calculator/**'
       - 'canada-retirement-calculator/**'
       - 'portugal-retirement-calculator/**'
+      - 'spain-retirement-calculator/**'
+      - 'tests/spain-retirement-calculator.spec.cjs'
       - 'index.html'
       - 'sitemap.xml'
       - 'tests/portugal-retirement-calculator.spec.cjs'
@@ -24,4 +26,4 @@ jobs:
       - run: npm install --no-save @playwright/test
       - run: npx playwright install chromium
       - run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/retireatlas-http.log 2>&1 &
-      - run: npx playwright test tests/calculator-language-switchers.spec.cjs tests/portugal-retirement-calculator.spec.cjs --reporter=line
+      - run: npx playwright test tests/calculator-language-switchers.spec.cjs tests/portugal-retirement-calculator.spec.cjs tests/spain-retirement-calculator.spec.cjs --reporter=line
