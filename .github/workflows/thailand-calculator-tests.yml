@@ -5,6 +5,7 @@ on:
     branches:
       - 'feature/thailand-retirement-calculator'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     paths:
       - 'thailand-retirement-calculator/**'
       - 'tests/thailand-calculator.spec.cjs'
