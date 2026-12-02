@@ -6,13 +6,13 @@ test('Spain calculator applies contribution accrual rules and 14-payment annual 
   await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
   await expect(page.locator('#languageSelect')).toHaveValue('en');
 
-  await page.locator('#age').fill('60');
-  await page.locator('#retireAge').fill('60');
-  await page.locator('#years').fill('15');
+  await page.locator('#age').fill('66');
+  await page.locator('#retireAge').fill('66');
+  await page.locator('#years').fill('40');
   await page.locator('#futureYears').fill('0');
   await page.locator('#averageBase').fill('2000');
   await page.getByRole('button', { name: 'Calculate my estimate' }).click();
-  await expect(page.locator('#percentage')).toHaveText('50.00%');
+  await expect(page.locator('#percentage')).toHaveText('100.00%');
   const payment = Number((await page.locator('#publicPayment').innerText()).replace(/[^0-9.]/g, ''));
   const annual = Number((await page.locator('#publicAnnual').innerText()).replace(/[^0-9.]/g, ''));
   expect(annual).toBeCloseTo(payment * 14, 1);
@@ -29,7 +29,8 @@ test('Spain calculator applies contribution accrual rules and 14-payment annual 
   await page.locator('#languageSelect').selectOption('es');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('h1')).toHaveText('Calculadora de jubilación de España');
-  await expect(page.locator('#age')).toHaveValue('60');
+  await expect(page.locator('#publicPayment')).not.toHaveText('Not calculated');
+  await expect(page.locator('#age')).toHaveValue('66');
   await expect(page.locator('#percentage')).toHaveText('100.00%');
   await page.locator('#languageSelect').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -69,12 +70,43 @@ test('Spain calculator handles savings, zero return, and mobile layout', async (
   expect(audit.overflow).toBe(false);
 });
 
-test('Spain calculator does not extrapolate public-pension rules beyond 2044', async ({ page }) => {
+test('Spain calculator supports the verified 2045 statutory rules', async ({ page }) => {
   await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
   await page.locator('#age').fill('48');
   await page.locator('#retireAge').fill('67');
   await page.locator('#years').fill('15');
   await page.locator('#futureYears').fill('19');
+  await page.locator('#averageBase').fill('2000');
+  await page.getByRole('button', { name: 'Calculate my estimate' }).click();
+  await expect(page.locator('#percentage')).toHaveText('93.32%');
+  await expect(page.locator('#regBase')).toContainText('1,714.29');
+  await expect(page.locator('#publicPayment')).toHaveText('€1,599.77');
+  await expect(page.locator('#publicAnnual')).toHaveText('€22,396.80');
+  await expect(page.locator('#eligibility')).toContainText('thresholds used in this estimate are met');
+});
+
+test('Spain calculator does not display zero for unsupported early retirement', async ({ page }) => {
+  await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
+  await page.locator('#age').fill('48');
+  await page.locator('#retireAge').fill('66');
+  await page.locator('#years').fill('15');
+  await page.locator('#futureYears').fill('18');
+  await page.locator('#averageBase').fill('2000');
+  await page.getByRole('button', { name: 'Calculate my estimate' }).click();
+  await expect(page.locator('#percentage')).toHaveText('91.04%');
+  await expect(page.locator('#publicPayment')).toHaveText('Not calculated');
+  await expect(page.locator('#publicAnnual')).toHaveText('Not calculated');
+  await expect(page.locator('#monthlyEquivalent')).toHaveText('Not calculated');
+  await expect(page.locator('#gap')).toHaveText('Not calculated');
+  await expect(page.locator('#eligibility')).toContainText('Early retirement is not calculated');
+});
+
+test('Spain calculator withholds public-pension estimate beyond 2045', async ({ page }) => {
+  await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
+  await page.locator('#age').fill('48');
+  await page.locator('#retireAge').fill('68');
+  await page.locator('#years').fill('15');
+  await page.locator('#futureYears').fill('20');
   await page.locator('#savings').fill('10000');
   await page.locator('#monthly').fill('200');
   await page.locator('#return').fill('0');
@@ -82,6 +114,12 @@ test('Spain calculator does not extrapolate public-pension rules beyond 2044', a
   await page.getByRole('button', { name: 'Calculate my estimate' }).click();
   await expect(page.locator('#percentage')).toHaveText('—');
   await expect(page.locator('#regBase')).toHaveText('—');
+  await expect(page.locator('#publicPayment')).toHaveText('Not calculated');
+  await expect(page.locator('#publicAnnual')).toHaveText('Not calculated');
   await expect(page.locator('#eligibility')).toContainText('outside the verified legal-rule period');
-  await expect(page.locator('#savingsFuture')).toContainText('55,600');
+  await page.locator('#languageSelect').selectOption('es');
+  await expect(page.locator('#publicPayment')).toHaveText('No calculada');
+  await expect(page.locator('#publicAnnual')).toHaveText('No calculada');
+  await expect(page.locator('#eligibility')).toContainText('fuera del período de reglas legales verificadas');
+  await expect(page.locator('#savingsFuture')).toContainText('58.000');
 });
