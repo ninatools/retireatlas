@@ -58,14 +58,14 @@ const assert = require('node:assert/strict');
     await page.locator('#pensionUma').fill('300');
     await page.locator('#mexForm button[type="submit"]').click();
     assert.match(await page.locator('#guaranteedAmount').innerText(), /MXN 4,066\/mo/);
-    assert.match(await page.locator('#guaranteedStatus').innerText(), /Fourth Transitional Article table/);
+    assert.match(await page.locator('#guaranteedDetail').innerText(), /Fourth Transitional Article table/);
 
     // From 2031, Article 170 applies; its 1,000-week value is 3,457, not 3,467.
     await page.locator('#years').fill('5');
     await page.locator('#weeks').fill('740');
     await page.locator('#mexForm button[type="submit"]').click();
     assert.match(await page.locator('#guaranteedAmount').innerText(), /MXN 3,457\/mo/);
-    assert.match(await page.locator('#guaranteedStatus').innerText(), /Current Article 170 table/);
+    assert.match(await page.locator('#guaranteedDetail').innerText(), /Current Article 170 table/);
 
     const tableAudit = await page.evaluate(() => ({
       transitionalCells: window.PENSION_GUARANTEED_TABLE.flat(2).length,
