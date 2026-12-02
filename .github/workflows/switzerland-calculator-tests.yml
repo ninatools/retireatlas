@@ -41,3 +41,11 @@ jobs:
           exit 1
       - name: Run browser tests
         run: node tests/switzerland-calculator.spec.cjs
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: switzerland-test-diagnostics
+          path: switzerland-test-failure.txt
+          if-no-files-found: ignore
