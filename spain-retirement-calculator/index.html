@@ -130,32 +130,34 @@ function calculate(e){
  if(num("years")>age-15+1e-6){$("years").setCustomValidity(lang==="es"?"Los años cotizados no pueden superar el tiempo transcurrido desde los 15 años.":"Contribution years cannot exceed elapsed time since age 15.");$("years").reportValidity();return;}
  if(num("futureYears")>retire-age+1e-6){$("futureYears").setCustomValidity(lang==="es"?"Los años adicionales no pueden superar el tiempo hasta la edad de jubilación prevista.":"Additional contribution years cannot exceed the time until your planned retirement age.");$("futureYears").reportValidity();return;}
  const startYear=new Date().getFullYear()+Math.floor(retire-age);
- const supportedYear=startYear>=2026&&startYear<=2044;
+ const supportedYear=startYear>=2026&&startYear<=2045;
  const pct=supportedYear?contributionPct(totalMonths,startYear):null;
  const ratio=supportedYear?baseParams(startYear):null;
  const regulatoryBase=ratio===null?null:num("averageBase")*ratio;
  const eligible=totalMonths>=180;
  const normal=supportedYear?ordinaryAge(startYear,totalMonths):null;
  const ageOK=supportedYear?retire+1e-6>=normal:false;
- const publicPayment=supportedYear&&eligible&&ageOK?regulatoryBase*pct/100:0;
- const annual=publicPayment*14;
+ const pensionAvailable=supportedYear&&eligible&&ageOK;
+ const unavailable=lang==="es"?"No calculado":"Not calculated";
+ const publicPayment=pensionAvailable?regulatoryBase*pct/100:null;
+ const annual=publicPayment===null?null:publicPayment*14;
  const months=Math.max(0,Math.round((retire-age)*12));
  const r=Math.pow(1+num("return")/100,1/12)-1;
  const inflationFactor=Math.pow(1+num("inflation")/100,months/12);
  const savings=num("savings"),contribution=num("monthly");
  const future=savings*Math.pow(1+r,months)+(Math.abs(r)<1e-12?contribution*months:contribution*(Math.pow(1+r,months)-1)/r);
  const real=future/inflationFactor;
- const monthlyEquivalent=annual/12;
- const gap=monthlyEquivalent-num("target");
- $("publicPayment").textContent=fmt(publicPayment);
- $("publicAnnual").textContent=fmt(annual);
+ const monthlyEquivalent=annual===null?null:annual/12;
+ const gap=monthlyEquivalent===null?null:monthlyEquivalent-num("target");
+ $("publicPayment").textContent=publicPayment===null?unavailable:fmt(publicPayment);
+ $("publicAnnual").textContent=annual===null?unavailable:fmt(annual);
  $("savingsFuture").textContent=fmt(future);
  $("savingsReal").textContent=fmt(real);
  $("percentage").textContent=pct===null?"—":pct.toFixed(2)+"%";
  $("regBase").textContent=regulatoryBase===null?"—":fmt(regulatoryBase);
  $("totalYears").textContent=(totalMonths/12).toFixed(2);
- $("monthlyEquivalent").textContent=fmt(monthlyEquivalent);
- $("gap").textContent=(gap>=0?"+":"")+fmt(gap);
+ $("monthlyEquivalent").textContent=monthlyEquivalent===null?unavailable:fmt(monthlyEquivalent);
+ $("gap").textContent=gap===null?unavailable:(gap>=0?"+":"")+fmt(gap);
  let message="",warn=false;
  if(!supportedYear){message=lang==="es"?"El año de inicio previsto ("+startYear+") está fuera del período de reglas legales verificadas para esta estimación. La proyección de ahorros personales sigue disponible; consulte la Seguridad Social para la pensión pública.":"Your planned start year ("+startYear+") is outside the verified legal-rule period for this estimate. Your personal-savings projection is still available; check Seguridad Social for a public-pension forecast.";warn=true;}
  else if(!eligible){message=lang==="es"?"Con menos de 15 años de cotización, no se cumple el período mínimo general para la pensión contributiva.":"Fewer than 15 contribution years: the general minimum qualifying period for a contributory pension is not met.";warn=true;}
