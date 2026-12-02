@@ -96,7 +96,6 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 const $=id=>document.getElementById(id);
 const languageSelect=$('languageSelect');
 let currentLanguage='en';
-const originalText=new WeakMap();
 const th={
 'All retirement calculators':'เครื่องคำนวณเกษียณทั้งหมด',
 'Free retirement planning tool · 2026 legal reference':'เครื่องมือวางแผนเกษียณฟรี · อ้างอิงหลักเกณฑ์ปี 2026',
@@ -207,10 +206,11 @@ const th={
 'No Section 40 old-age amount is calculated in this version because current official materials describe Option 3 differently (lump sum in the SSO citizen guide; pension in the Ministry of Labour announcement dated 18 January 2026).':'ฉบับนี้ยังไม่คำนวณสิทธิชราภาพมาตรา 40 เนื่องจากเอกสารทางการอธิบายทางเลือก 3 แตกต่างกัน (คู่มือ สปส. ระบุเป็นเงินก้อน ส่วนประกาศกระทรวงแรงงานวันที่ 18 มกราคม 2026 ระบุเป็นบำนาญ)',
 'Confirm the operative legal rules, contribution history and individual entitlement with SSO before relying on an estimate.':'โปรดยืนยันหลักเกณฑ์กฎหมายที่มีผลใช้บังคับ ประวัติการส่งเงินสมทบ และสิทธิรายบุคคลกับสำนักงานประกันสังคมก่อนนำตัวเลขไปใช้'
 };
+const enByTh=Object.fromEntries(Object.entries(th).map(([en,thai])=>[thai,en]));
 function translateNode(node){
- if(!originalText.has(node))originalText.set(node,node.nodeValue);
- const original=originalText.get(node);
- node.nodeValue=currentLanguage==='th'?(th[original]??original):original;
+ const current=node.nodeValue;
+ if(currentLanguage==='th')node.nodeValue=th[current]??current;
+ else node.nodeValue=enByTh[current]??current;
 }
 function applyLanguage(){
  currentLanguage=languageSelect.value;
