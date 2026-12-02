@@ -167,4 +167,25 @@ function applyLanguage(lang){
 }
 select.addEventListener('change',()=>applyLanguage(select.value));
 })();
+</script><script>
+(function(){
+const dictionaries={
+de:{"Language":"Sprache","← Back to Switzerland":"← Zurück zur Schweiz","Free retirement planning tool · 2026 reference inputs":"Kostenloser Ruhestandsplaner · Referenzwerte 2026","Switzerland Retirement Calculator":"Schweizer Rentenrechner","Your retirement details":"Ihre Angaben zum Ruhestand","Pillar 2 — Occupational pension":"Säule 2 — Berufliche Vorsorge","Pillar 3 — Private retirement savings":"Säule 3 — Private Altersvorsorge","Current age":"Aktuelles Alter","Planned retirement age":"Geplantes Rentenalter","AHV contribution years completed":"Bisherige AHV-Beitragsjahre","Calculate my retirement estimate":"Meine Rentenschätzung berechnen","Reset":"Zurücksetzen","Your estimated retirement picture":"Ihre geschätzte Altersvorsorge","How this estimate works":"So funktioniert diese Schätzung","Official information and further checks":"Offizielle Informationen und weitere Prüfungen"},
+fr:{"Language":"Langue","← Back to Switzerland":"← Retour à la Suisse","Free retirement planning tool · 2026 reference inputs":"Outil gratuit de planification de retraite · Références 2026","Switzerland Retirement Calculator":"Calculateur de retraite suisse","Your retirement details":"Vos informations de retraite","Pillar 2 — Occupational pension":"2e pilier — Prévoyance professionnelle","Pillar 3 — Private retirement savings":"3e pilier — Épargne retraite privée","Current age":"Âge actuel","Planned retirement age":"Âge de retraite prévu","AHV contribution years completed":"Années de cotisation AVS accomplies","Calculate my retirement estimate":"Calculer mon estimation de retraite","Reset":"Réinitialiser","Your estimated retirement picture":"Votre estimation de retraite","How this estimate works":"Comment fonctionne cette estimation","Official information and further checks":"Informations officielles et vérifications"},
+it:{"Language":"Lingua","← Back to Switzerland":"← Torna alla Svizzera","Free retirement planning tool · 2026 reference inputs":"Strumento gratuito di pianificazione pensionistica · Dati 2026","Switzerland Retirement Calculator":"Calcolatore pensionistico svizzero","Your retirement details":"I tuoi dati pensionistici","Pillar 2 — Occupational pension":"2° pilastro — Previdenza professionale","Pillar 3 — Private retirement savings":"3° pilastro — Risparmio previdenziale privato","Current age":"Età attuale","Planned retirement age":"Età pensionabile prevista","AHV contribution years completed":"Anni di contribuzione AVS completati","Calculate my retirement estimate":"Calcola la mia stima pensionistica","Reset":"Reimposta","Your estimated retirement picture":"Il tuo quadro pensionistico stimato","How this estimate works":"Come funziona questa stima","Official information and further checks":"Informazioni ufficiali e ulteriori verifiche"}
+};
+const select=document.getElementById('languageSelect');
+const originalTitle=document.title;
+const originalTexts=new Map();
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode())originalTexts.set(walker.currentNode,walker.currentNode.nodeValue);
+const titles={de:"Schweizer Rentenrechner | RetireAtlas",fr:"Calculateur de retraite suisse | RetireAtlas",it:"Calcolatore pensionistico svizzero | RetireAtlas"};
+function applyLanguage(lang){
+ document.documentElement.lang=lang;
+ const dict=dictionaries[lang]||{};
+ originalTexts.forEach((original,node)=>{const key=original.trim();node.nodeValue=dict[key]?original.replace(key,dict[key]):original;});
+ document.title=lang==="en"?originalTitle:(titles[lang]||originalTitle);
+}
+select.addEventListener('change',()=>applyLanguage(select.value));
+})();
 </script></body></html>
