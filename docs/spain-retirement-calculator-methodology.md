@@ -41,12 +41,33 @@ The actual Spanish base reguladora is calculated from monthly contribution bases
 
 For an explicitly labelled approximation only:
 - Use the user's entered average monthly contribution base as a proxy for the monthly bases in the applicable reference period.
-- Apply the statutory divisor ratio for the estimated pension-start year to approximate the base reguladora.
-- Do not claim that the user's entered average is the official base reguladora.
-- For start years 2026–2040, the official method compares the legacy method with the gradually introduced higher-bases selection method and uses the more beneficial result. The annual transitional parameters must be represented in a maintained year table before implementation; do not extrapolate one year's divisor to all years.
-- From 2037 onward, the new method reaches 324 highest monthly bases selected from 348 months, divided by 378. For years 2038–2040, the new method is fully phased in while the comparison with the legacy method continues through 2040.
+- Because one average cannot identify which monthly bases would rank among the highest, do not pretend to calculate the actual statutory selection. For a transparent proxy, assume every month in each statutory window equals the user's entered average, calculate both applicable statutory ratios, and use the more beneficial ratio where the law requires a comparison. Label this as a constant-average proxy, not the official base reguladora.
+- For 2026–2040, compare the legacy ratio (300 × average / 350) with the transitional new-method ratio (selected months × average / annual divisor); use the higher proxy. This does not reproduce CPI revaluation, contribution gaps or the ranking of actual monthly bases.
+- For 2041–2043, compare the fully phased-in new-method ratio (324 × average / 378) with the transitional legacy-style calculation (306 / 357 in 2041; 312 / 364 in 2042; 318 / 371 in 2043). From 2044, use only 324 / 378.
+- Maintain the verified statutory parameter table below in code and tests. Do not extrapolate beyond 2044; show an unsupported-year notice if the planned start year is outside the verified table.
 
-A safe implementation may use the statutory divisor ratio as a proxy only if the UI and results explain that the full month-by-month selection and CPI adjustment are not modelled. If the planned start year falls outside a verified parameter table, show a clear limitation rather than inventing a divisor.
+### Verified statutory base-reguladora parameter table
+
+| Pension-start year | New method: bases selected | Window (months) | Divisor | Comparison |
+|---|---:|---:|---:|---|
+| 2026 | 302 | 304 | 352.33 | Higher of legacy 300/350 and transitional new method |
+| 2027 | 304 | 308 | 354.67 | Higher of legacy 300/350 and transitional new method |
+| 2028 | 306 | 312 | 357.00 | Higher of legacy 300/350 and transitional new method |
+| 2029 | 308 | 316 | 359.33 | Higher of legacy 300/350 and transitional new method |
+| 2030 | 310 | 320 | 361.67 | Higher of legacy 300/350 and transitional new method |
+| 2031 | 312 | 324 | 364.00 | Higher of legacy 300/350 and transitional new method |
+| 2032 | 314 | 328 | 366.33 | Higher of legacy 300/350 and transitional new method |
+| 2033 | 316 | 332 | 368.67 | Higher of legacy 300/350 and transitional new method |
+| 2034 | 318 | 336 | 371.00 | Higher of legacy 300/350 and transitional new method |
+| 2035 | 320 | 340 | 373.33 | Higher of legacy 300/350 and transitional new method |
+| 2036 | 322 | 344 | 375.67 | Higher of legacy 300/350 and transitional new method |
+| 2037–2040 | 324 | 348 | 378.00 | Higher of legacy 300/350 and fully phased-in new method |
+| 2041 | 324 | 348 | 378.00 | Higher of new method and transitional 306/357 |
+| 2042 | 324 | 348 | 378.00 | Higher of new method and transitional 312/364 |
+| 2043 | 324 | 348 | 378.00 | Higher of new method and transitional 318/371 |
+| 2044 onward | 324 | 348 | 378.00 | New method only; implementation support limited to verified years |
+
+For this Quick Estimate, the ratio for each method is selected-bases-count divided by its statutory divisor, multiplied by the entered constant average. This is intentionally a simplified proxy and may differ materially from the official result.
 
 ### 3.2 Contribution percentage
 
@@ -124,9 +145,11 @@ The notice and methodology section must state:
    https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10963/28393/28396/28472/6156?changeLanguage=en
 3. Seguridad Social — general retirement pension, 14 payments and IRPF:
    https://www.seg-social.es/wps/portal/wss/internet/InformacionUtil/44539/45370/45372?changeLanguage=es
-4. BOE — consolidated General Social Security Law:
+4. BOE — Royal Decree-Law 2/2023, including the transitional base-reguladora schedule:
+   https://www.boe.es/eli/es/rdl/2023/03/16/2/con/20230317
+5. BOE — consolidated General Social Security Law:
    https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724
-5. Seguridad Social — official retirement pension simulator:
+6. Seguridad Social — official retirement pension simulator:
    https://prestaciones.seg-social.es/servicio/pension-jubilacion.html
 
 ## 8. Required test cases before implementation
