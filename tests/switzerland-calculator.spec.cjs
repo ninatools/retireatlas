@@ -18,7 +18,16 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('#outP3').textContent(), /^CHF /);
     assert.match(await page.locator('#outCapital').textContent(), /^CHF /);
     assert.equal((await page.locator('#outAhvAnnual').textContent()).replace(/\D/g, ''), '23400');
-    assert.equal(await page.locator('#scenarioRows tr').count(), 3);\n    await page.locator('#languageSelect').selectOption('de');\n    assert.equal(await page.locator('html').getAttribute('lang'), 'de');\n    assert.match(await page.locator('h1').textContent(), /Schweizer Rentenrechner/);\n    await page.locator('#languageSelect').selectOption('fr');\n    assert.equal(await page.locator('html').getAttribute('lang'), 'fr');\n    await page.locator('#languageSelect').selectOption('it');\n    assert.equal(await page.locator('html').getAttribute('lang'), 'it');\n    await page.locator('#languageSelect').selectOption('en');\n    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await page.locator('#scenarioRows tr').count(), 3);
+    await page.locator('#languageSelect').selectOption('de');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'de');
+    assert.match(await page.locator('h1').textContent(), /Schweizer Rentenrechner/);
+    await page.locator('#languageSelect').selectOption('fr');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
+    await page.locator('#languageSelect').selectOption('it');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'it');
+    await page.locator('#languageSelect').selectOption('en');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     assert.match(await page.locator('#scenarioRows').innerText(), /63[\s\S]*65[\s\S]*70/);
 
     const before = await page.locator('#outCapital').textContent();
