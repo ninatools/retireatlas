@@ -123,6 +123,24 @@ test('Spain calculator withholds public-pension estimate beyond 2045', async ({ 
   await expect(page.locator('#eligibility')).toContainText('fuera del período de reglas legales verificadas');
   await expect(page.locator('#savingsFuture')).toContainText('58.000');
 });
-//Trigger browser tests
 
-
+test('Spain calculator desktop layout has no horizontal overflow and calculates correctly', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('http://127.0.0.1:8000/spain-retirement-calculator/');
+  await expect(page.locator('h1')).toHaveText('Spain Retirement Calculator');
+  await expect(page.locator('#age')).toBeVisible();
+  await expect(page.locator('#retireAge')).toBeVisible();
+  await page.locator('#age').fill('48');
+  await page.locator('#retireAge').fill('67');
+  await page.locator('#years').fill('15');
+  await page.locator('#futureYears').fill('19');
+  await page.locator('#averageBase').fill('2000');
+  await page.getByRole('button', { name: 'Calculate my estimate' }).click();
+  await expect(page.locator('#publicPayment')).toHaveText('€1,599.77');
+  const audit = await page.evaluate(() => ({
+    duplicateIds: [...document.querySelectorAll('[id]')].map(x => x.id).filter((id, i, a) => a.indexOf(id) !== i),
+    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+  }));
+  expect(audit.duplicateIds).toEqual([]);
+  expect(audit.overflow).toBe(false);
+});
