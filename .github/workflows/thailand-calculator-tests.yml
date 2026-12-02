@@ -11,6 +11,9 @@ on:
       - '.github/workflows/thailand-calculator-tests.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   browser-tests:
     runs-on: ubuntu-24.04
