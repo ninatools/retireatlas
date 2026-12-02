@@ -107,7 +107,8 @@
 </main>
 <script>
 (()=>{
-let language="en";\nconst $=id=>document.getElementById(id);
+let language="en";
+const $=id=>document.getElementById(id);
 const IAS=537.13;
 const normalAgeForYear=y=>y<=2026?66+9/12:66+11/12;
 const money=v=>new Intl.NumberFormat(document.documentElement.lang==="pt-PT"?"pt-PT":"en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number.isFinite(v)?v:0);
@@ -220,13 +221,18 @@ const translations={
 "English":"Inglês","Português (Portugal)":"Português (Portugal)","Language":"Idioma","Select language":"Selecionar idioma","No / Not sure":"Não / Não tenho a certeza","Planning estimate only.":"Apenas uma estimativa de planeamento."
 };
 const select=$("languageSelect");
-function translateNode(node){
- if(node.nodeType===3){const raw=node.nodeValue,t=raw.trim();if(translations[t]){const i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+translations[t]+raw.slice(i+t.length);}}
- else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT","SELECT"].includes(node.tagName)){for(const child of [...node.childNodes])translateNode(child);}
+const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([en,pt])=>[pt,en]));
+function translateNode(node,toEnglish=false){
+ if(node.nodeType===3){const raw=node.nodeValue,t=raw.trim(),dict=toEnglish?reverseTranslations:translations;if(dict[t]){const i=raw.indexOf(t);node.nodeValue=raw.slice(0,i)+dict[t]+raw.slice(i+t.length);}}
+ else if(node.nodeType===1&&!["SCRIPT","STYLE","INPUT","SELECT"].includes(node.tagName)){for(const child of [...node.childNodes])translateNode(child,toEnglish);}
 }
 function setLanguage(lang){
- language=lang;\n document.documentElement.lang=lang==="pt"?"pt-PT":"en";
- if(lang==="pt"){translateNode(document.body);document.title=translations["Portugal Retirement Calculator"]+" | RetireAtlas";select.setAttribute("aria-label","Selecionar idioma");}else{location.reload();return;}
+ language=lang;
+ document.documentElement.lang=lang==="pt"?"pt-PT":"en";
+ translateNode(document.body,lang!=="pt");
+ document.title=(lang==="pt"?translations["Portugal Retirement Calculator"]:"Portugal Retirement Calculator")+" | RetireAtlas";
+ select.setAttribute("aria-label",lang==="pt"?"Selecionar idioma":"Select language");
+ calculate();
 }
 select.addEventListener("change",()=>setLanguage(select.value));
 })();
