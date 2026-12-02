@@ -61,7 +61,34 @@ AFORE projection:
 
 ## 5. Pensión Garantizada and Fondo de Pensiones para el Bienestar
 
-Use the Fourth Transitional Article table for transitional qualifying-week years (750–1,000+ columns); do not substitute current Article 170's 1,000+ table for 2026 transitional eligibility. Values require salary band, age and retirement year and must be adjusted only with a verified applicable update.
+### Governing table and week-column mapping
+
+Use the 330-cell table enacted in the Fourth Transitional Article of the 16 December 2020 decree for transitional years 2021–2030. It has five lifetime-average salary bands, six ages (60, 61, 62, 63, 64, 65+), and eleven week columns. The decree separately defines the applicable week thresholds for each year:
+
+- 2021: 750, 775, 800, 825, 850, 875, 900, 925, 950, 975, 1,000+
+- 2022: 775 through 1,025+
+- 2023: 800 through 1,050+
+- 2024: 825 through 1,075+
+- 2025: 850 through 1,100+
+- 2026: 875 through 1,125+
+- 2027: 900 through 1,150+
+- 2028: 925 through 1,175+
+- 2029: 950 through 1,200+
+- 2030: 975 through 1,225+
+
+The eleven monetary columns are the same enacted sequence in the salary/age matrix; the applicable year row determines which actual week count maps to each column. For 2031 onward, use the current Article 170 table, whose qualifying columns run from 1,000 to 1,250+; do not extend the transitional year schedule beyond 2030.
+
+### Salary band and inflation handling
+
+The five enacted salary bands are: 1 SM to 1.99 UMA; 2.00–2.99 UMA; 3.00–3.99 UMA; 4.00–4.99 UMA; and 5.00 UMA or more. The user's average registered daily SBC over their entire IMSS affiliation is the relevant salary input, not current salary and not the Ley 73 final-250-week average. Apply an explicit user-supplied cumulative INPC factor to that historic average and compare the updated amount with the pension-date UMA to select the band. Do not silently use today's UMA for a future pension date.
+
+The monetary values in the enacted matrix are nominal MXN amounts at enactment. Apply a separate explicit cumulative INPC factor to the selected table amount as of the pension date, consistent with the Fourth Transitional Article's direction that the salary be updated by INPC and Article 170's annual February pension update. Since a single lifetime average SBC does not reproduce IMSS's complete record-level INPC procedure, label this as a Quick Estimate. Do not fetch or infer a future INPC factor. If the user does not provide the factor and pension-date UMA, display the statutory base amount with a clear "not inflation-adjusted" disclosure rather than presenting it as a current/future purchasing-power estimate.
+
+For actual weeks between 25-week columns, select the greatest applicable threshold not exceeding the user's recognized weeks. Do not interpolate between columns. For eligibility, use the minimum qualifying weeks for the year of pension: 2026 875; 2027 900; 2028 925; 2029 950; 2030 975; 2031 onward 1,000. Eligibility also requires age 60+ and all IMSS cessation/status requirements.
+
+### Official table source and implementation control
+
+Transcribe all 330 amounts from the official decree PDF (Chamber of Deputies copy of the DOF 16 December 2020 decree), then independently validate the transcription against the current LSS Article 170 table for the final 1,000–1,250+ sequence. Do not use third-party 2026 reconstructed tables as the canonical source. The official decree's Fourth Transitional Article and current LSS are the controlling sources.
 
 Fondo de Pensiones para el Bienestar is a separate conditional supplement. Show eligibility information and the verified 2026 reference cap MXN 17,885.85/month only with date/context; never include it automatically in the AFORE balance or pension result.
 
@@ -87,7 +114,7 @@ Display ending balance and scenario assumptions. Keep RCV and voluntary savings 
 - Ley 73 age-month rounding at 5 and 6 months.
 - Formula outputs against hand-calculated reference cases.
 - Validate minimum-wage reference is positive; clearly label the default 2026 figure as a proxy for future pension dates.
-- Ley 97 qualifying weeks for 2026–2031.
+- Ley 97 qualifying weeks for 2026–2031; 330 Pensión Garantizada matrix cells, 2021–2030 transitional week-column mapping, 2031+ Article 170 mapping, salary-band boundaries, and INPC/UMA factor handling.
 - AFORE 2026 employer CEAV rates for all eight SBC bands; employer 2% retirement and employee 1.125% CEAV.
 - Fees 0.54% and 0.52%; zero return, positive/negative return, zero contribution, monthly contribution and mobile layout.
 - Cuota Social excluded if unverified; no invented quarterly update.
