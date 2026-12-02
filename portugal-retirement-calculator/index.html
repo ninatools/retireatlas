@@ -111,7 +111,7 @@ let language="en";
 const $=id=>document.getElementById(id);
 const IAS=537.13;
 const normalAgeForYear=y=>y<=2026?66+9/12:66+11/12;
-const money=v=>new Intl.NumberFormat(document.documentElement.lang==="pt-PT"?"pt-PT":"en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number.isFinite(v)?v:0);
+const money=v=>new Intl.NumberFormat(document.documentElement.lang==="pt-PT"?"pt-PT":"en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(v)?v:0);
 const num=id=>Number($(id).value);
 const futureDefault=()=>Math.max(0,num("retireAge")-num("age"));
 $("age").addEventListener("change",()=>{$("futureYears").value=futureDefault().toFixed(1);});
