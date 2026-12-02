@@ -17,6 +17,8 @@ const mark = name => { checkpoints.push(name); console.log('CHECKPOINT:', name);
     mark('initial hidden');
     assert.equal(await page.locator('#results').isVisible(), false);
 
+    const invalidBeforeSubmit = await page.locator('#calcForm :invalid').evaluateAll(elements => elements.map(el => ({ id: el.id, value: el.value, message: el.validationMessage })));
+    console.log('INVALID BEFORE SUBMIT:', JSON.stringify(invalidBeforeSubmit));
     await page.getByRole('button', { name: 'Calculate my retirement estimate' }).click();
     assert.equal(await page.locator('#results').isVisible(), true);
     assert.match(await page.locator('#outP2').textContent(), /^CHF /);
