@@ -147,7 +147,7 @@ function translateText(node){
  const original=node.nodeValue;
  const trimmed=original.trim();
  if(!trimmed)return;
- const invalid=trimmed.match(/^Please enter a valid (.+) \\((.+) to (.+)\\)\\.$/);
+ const invalid=trimmed.match(/^Please enter a valid (.+) \((.+) to (.+)\)\.$/);
  if(invalid){node.nodeValue=original.replace(trimmed,"Bitte geben Sie einen gültigen Wert für "+(translations[invalid[1]]||invalid[1])+" ein ("+invalid[2]+" bis "+invalid[3]+").");return;}
  if(translations[trimmed]){
   const start=original.indexOf(trimmed);
