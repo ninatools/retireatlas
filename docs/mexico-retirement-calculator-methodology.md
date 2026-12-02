@@ -38,7 +38,8 @@ Pension estimate:
 - Full increment per 52 weeks beyond 500; 13–26 residual weeks count as half an increment; more than 26 as one increment; fewer than 13 as none.
 - Calculate annual base pension as average daily SBC × 365 × basic percentage / 100; calculate annual increment as average daily SBC × 365 × annual increment percentage × increment count / 100; sum, divide by 12, then apply Article 171 age factor: 60=75%, 61=80%, 62=85%, 63=90%, 64=95%, 65+=100%. Six or more additional months round the completed age up one year for this factor.
 - Salary averaging uses the final 250 contribution weeks. A one-number average input is explicitly labelled as a proxy.
-- Do not silently use UMA as the historical wage unit. The historical salary-band reference must be checked against the applicable minimum-wage reference and official IMSS calculation procedure.\n- Distinguish the salary ceiling for contribution registration from the pension amount ceiling. The historical Article 169 rule and relevant judicial interpretation describe a 100% limit relative to the average salary used to calculate the pension; do not impose a blanket 10-times-minimum-wage cap on the pension average. Any legal treatment of the user’s actual registered SBC must be verified against the individual IMSS record and applicable precedent.
+- Do not silently use UMA as the historical wage unit. The historical salary-band reference must be checked against the applicable minimum-wage reference and official IMSS calculation procedure.
+- Distinguish the salary ceiling for contribution registration from the pension amount ceiling. The historical Article 169 rule and relevant judicial interpretation describe a 100% limit relative to the average salary used to calculate the pension; do not impose a blanket 10-times-minimum-wage cap on the pension average. Any legal treatment of the user’s actual registered SBC must be verified against the individual IMSS record and applicable precedent.
 - The initial output is the gross base pension before family allocations, assistance, aguinaldo, taxes, minimum pension interactions, Article 169 family-allocation cap interactions, conservation-of-rights determinations, and individualized IMSS adjustments. These are not included until their legal handling is separately verified.
 
 The user must supply or confirm the general minimum-wage reference applicable at the planned pension date. Label the default 2026 rate as a proxy; do not imply it is a forecast of future minimum-wage changes.
@@ -81,8 +82,10 @@ Display ending balance and scenario assumptions. Keep RCV and voluntary savings 
 - Ley 73 registration date before/after 1 July 1997.
 - Ley 73 weeks 499/500; ages 59/60/61/62/63/64/65.
 - Increment boundaries: 12/13/26/27/52 residual weeks.
-- Corrected Article 167 salary-band boundaries and the 10× minimum-wage ceiling.\n- Ley 73 age-month rounding at 5 and 6 months.\n- Formula outputs against hand-calculated reference cases.
-- Withhold Ley 73 result if wage reference/cap cannot be verified.
+- Corrected Article 167 salary-band boundaries and the 10× minimum-wage ceiling.
+- Ley 73 age-month rounding at 5 and 6 months.
+- Formula outputs against hand-calculated reference cases.
+- Validate minimum-wage reference is positive; clearly label the default 2026 figure as a proxy for future pension dates.
 - Ley 97 qualifying weeks for 2026–2031.
 - AFORE 2026 employer CEAV rates for all eight SBC bands; employer 2% retirement and employee 1.125% CEAV.
 - Fees 0.54% and 0.52%; zero return, positive/negative return, zero contribution, monthly contribution and mobile layout.
@@ -92,3 +95,11 @@ Display ending balance and scenario assumptions. Keep RCV and voluntary savings 
 ## 9. Release gate
 
 Implement and test only on the feature branch. Do not merge to main, publish, or alter the production website until automated tests pass and the user has reviewed the preview and explicitly approved release.
+
+
+## 10. Primary legal references
+- IMSS, Ley del Seguro Social 1973 version (last reform 29 Dec 1994): https://imss.gob.mx/sites/all/statics/pdf/leyes/4129_LSS_1973.pdf
+- SCJN, Gaceta del Semanario Judicial de la Federación, January 2020, corrected Article 167 table: https://www.supremacorte.gob.mx/sites/default/files/gaceta/documentos/tomos/2020-02/3_74_ENE.pdf
+- SCJN, Amparo Directo 29/2022, decision dated 15 Feb 2023, former Article 33 ten-minimum-wage ceiling: https://www2.scjn.gob.mx/juridica/engroses/2/2022/1/3_301329_6464_firmado.pdf
+- IMSS, current pensionable salary FAQ (last 250 contribution weeks): https://www.imss.gob.mx/pensiones/preguntas-frecuentes/salario-pensionable
+- IMSS, official pension simulator for Ley 73 comparison: https://tspi.imss.gob.mx/serviciosperifericos-web/servicio/simularPension/inicio/
