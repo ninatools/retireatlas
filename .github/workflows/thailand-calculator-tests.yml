@@ -1,6 +1,9 @@
 name: Thailand calculator browser tests
 
 on:
+  push:
+    branches:
+      - 'feature/thailand-retirement-calculator'
   pull_request:
     paths:
       - 'thailand-retirement-calculator/**'
