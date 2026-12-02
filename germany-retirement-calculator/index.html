@@ -147,6 +147,9 @@ function translateText(node){
  const original=node.nodeValue;
  const trimmed=original.trim();
  if(!trimmed)return;
+ let partial=trimmed;
+ for(const [en,de] of Object.entries(translations).filter(([en])=>en.length>25).sort((a,b)=>b[0].length-a[0].length)){partial=partial.replaceAll(en,de);}
+ if(partial!==trimmed){const start=original.indexOf(trimmed);node.nodeValue=original.slice(0,start)+partial+original.slice(start+trimmed.length);return;}
  const invalid=trimmed.match(/^Please enter a valid (.+) \((.+) to (.+)\)\.$/);
  if(invalid){node.nodeValue=original.replace(trimmed,"Bitte geben Sie einen gültigen Wert für "+(translations[invalid[1]]||invalid[1])+" ein ("+invalid[2]+" bis "+invalid[3]+").");return;}
  if(translations[trimmed]){
