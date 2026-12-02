@@ -1,7 +1,7 @@
 name: Calculator language switcher tests
 on:
   push:
-    branches: [feature/calculator-language-switchers]
+    branches: [feature/calculator-language-switchers, ui/native-language-selectors]
   pull_request:
     paths:
       - 'germany-retirement-calculator/**'
