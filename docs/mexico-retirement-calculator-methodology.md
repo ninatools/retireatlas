@@ -38,7 +38,7 @@ Pension estimate:
 - Full increment per 52 weeks beyond 500; 13–26 residual weeks count as half an increment; more than 26 as one increment; fewer than 13 as none.
 - Apply Article 171 age factor: 60=75%, 61=80%, 62=85%, 63=90%, 64=95%, 65=100%.
 - Salary averaging uses the final 250 contribution weeks. A one-number average input is explicitly labelled as a proxy.
-- Do not silently use UMA as the historical wage unit. Salary band and statutory ceiling require legal reference-date handling and should be displayed as assumptions.
+- Do not silently use UMA as the historical wage unit. The historical salary-band reference must be checked against the applicable minimum-wage reference and official IMSS calculation procedure.\n- Distinguish the salary ceiling for contribution registration from the pension amount ceiling. The historical Article 169 rule and relevant judicial interpretation describe a 100% limit relative to the average salary used to calculate the pension; do not impose a blanket 10-times-minimum-wage cap on the pension average. Any legal treatment of the user’s actual registered SBC must be verified against the individual IMSS record and applicable precedent.
 - Family allocations, assistance, aguinaldo, minimum pension interactions, conservation-of-rights determinations, and individualized IMSS adjustments are not included in the initial estimate.
 
 If the legal wage reference required to classify the salary band or cap cannot be reliably established for the selected retirement year, withhold the numerical Ley 73 estimate and explain why rather than guessing.
