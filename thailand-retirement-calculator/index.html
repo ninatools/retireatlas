@@ -80,7 +80,8 @@ input,select{width:100%;min-width:0;border:1px solid #cbd7e5;border-radius:10px;
 </div>
 <section class="card sources"><h2>Official sources and important limitations</h2><ul>
 <li><a href="https://www.sso.go.th/wpr/main/service/กองทุนประกันสังคม_detail_detail_1_125_695/235_235" target="_blank" rel="noopener">Social Security Office — old-age pension and gratuity rules (Sections 33/39)</a></li>
-<li><a href="https://www.sso.go.th/wpr/main/video/วีดีโอประชาสัมพันธ์_detail_video-detail_1_24_0/117_117" target="_blank" rel="noopener">Social Security Office — Section 40 Option 3 information</a></li>
+<li><a href="https://www.sso.go.th/wpr/tak/service/กองทุนประกันสังคม_detail_detail_11_125_698/249_249" target="_blank" rel="noopener">Social Security Office — Section 40 old-age benefit conditions and amounts</a></li>
+<li><a href="https://eself.sso.go.th/assets/File/SSOeSelfUserManual.pdf" target="_blank" rel="noopener">Social Security Office — eSelf manual, including Section 39 wage base and pension calculation notes</a></li>
 <li><a href="https://info.go.th/citizen-guides/94e56e1e-3bc7-4a35-a31d-c9bac5b08d8d" target="_blank" rel="noopener">Government citizen guide — Section 40 old-age benefit application</a></li>
 <li><a href="https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/de5e520fbe56b575c68bdee94948802f.pdf" target="_blank" rel="noopener">Social Security Office — CARE formula technical document (proposal reference)</a></li>
 <li><a href="https://www.thaigov.go.th/th/news/166391" target="_blank" rel="noopener">Thai Government — Cabinet approval in principle of the CARE draft regulation</a></li>
@@ -114,6 +115,7 @@ function calc(e){
  const checks=[['Age',age,18,100],['Planned benefit age',retire,required,100],['Contribution months completed',months,0,720],['Additional contribution months',future,0,600],['Plan-through age',life,60,110],['Current savings',savings,0,1e9],['Monthly savings',monthly,0,1e7],['Annual return',v('returnRate'),-20,30],['Inflation',v('inflation'),0,20],['Monthly income goal',goal,0,1e7]];
  for(const [name,n,min,max] of checks){if(!Number.isFinite(n)||n<min||n>max){error.textContent=name+' must be between '+min+' and '+max+'.';error.style.display='block';return;}}
  if(retire<=age){error.textContent='Planned benefit age must be later than your current age.';error.style.display='block';return;}
+ if(months+future>720){error.textContent='Total projected contribution months cannot exceed 720 in this estimator.';error.style.display='block';return;}
  if(life<=retire){error.textContent='Plan-through age must be later than your planned benefit age.';error.style.display='block';return;}
  let benefit=0,benefitType='Monthly pension',notes=[];
  if(s==='33'||s==='39'){
@@ -172,7 +174,7 @@ function calc(e){
  ];
  $('breakdown').innerHTML=rows.map(([a,b])=>'<div class="result-row"><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+notes.map(t=>'<p class="small">'+t+'</p>').join('');
  $('status').className='status'+(gap<0?' warning':'');
- $('status').textContent=gap>=0?'Your estimated monthly income is at or above your stated goal. This is an educational projection, not a guaranteed benefit.':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing.';
+ $('status').textContent=(gap>=0?'Your estimated monthly income is at or above your stated goal. ':'Your estimated monthly income is below your stated goal. Consider reviewing your savings, contribution period or retirement timing. ')+(s==='40'?'The Section 40 lump sum is shown separately and is not included in monthly income. ':'')+'This is an educational projection, not a guaranteed benefit.';
 }
 scheme.addEventListener('change',syncFields);$('s39History').addEventListener('change',syncFields);
 $('s40option').addEventListener('change',()=>show('s40ExtraField',scheme.value==='40'&&$('s40option').value!=='1'));
