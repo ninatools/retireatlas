@@ -123,3 +123,6 @@ test('Spain calculator withholds public-pension estimate beyond 2045', async ({ 
   await expect(page.locator('#eligibility')).toContainText('fuera del período de reglas legales verificadas');
   await expect(page.locator('#savingsFuture')).toContainText('58.000');
 });
+//Trigger browser tests
+
+
