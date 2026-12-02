@@ -42,7 +42,7 @@ test('Spain calculator applies 2027 accrual and ordinary-age threshold', async (
   await page.locator('#age').fill('30');
   await page.locator('#retireAge').fill('31');
   await page.locator('#years').fill('15');
-  await page.locator('#futureYears').fill('1');
+  await page.locator('#futureYears').fill('0.0833333');
   await page.getByRole('button', { name: 'Calculate my estimate' }).click();
   await expect(page.locator('#percentage')).toHaveText('50.19%');
   await expect(page.locator('#eligibility')).toContainText('ordinary retirement age');
