@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#172b4d">
+  <title>Page Not Found | RetireAtlas</title>
+  <meta name="description" content="The page you requested could not be found. Explore retirement destinations and planning tools on RetireAtlas.">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #172b4d;
+      --purple: #6d5ce7;
+      --ink: #263248;
+      --muted: #657187;
+      --line: #e4e8f0;
+      --bg: #f7f8fc;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .nav, main, footer .inner {
+      width: min(100% - 36px, 960px);
+      margin-inline: auto;
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    .brand span { color: #b9adff; }
+    .nav a:last-child {
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    main {
+      display: grid;
+      place-items: center;
+      padding-block: 64px;
+    }
+    .panel {
+      width: min(100%, 680px);
+      padding: clamp(28px, 6vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 12px 36px rgba(25, 42, 70, .07);
+      text-align: center;
+    }
+    .code {
+      margin: 0;
+      color: var(--purple);
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 850;
+      letter-spacing: -.07em;
+      line-height: 1;
+    }
+    h1 {
+      margin: 20px 0 10px;
+      color: var(--navy);
+      font-size: clamp(1.7rem, 5vw, 2.25rem);
+      line-height: 1.2;
+    }
+    .intro {
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 1px solid var(--purple);
+      border-radius: 10px;
+      background: var(--purple);
+      color: var(--white);
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button.secondary {
+      background: var(--white);
+      color: var(--purple);
+    }
+    .help {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .help a { color: var(--purple); font-weight: 700; }
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    footer .inner { padding-block: 20px; }
+    @media (max-width: 520px) {
+      .nav { min-height: 64px; }
+      .nav a:last-child { font-size: .9rem; }
+      main { padding-block: 32px; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="/">Retire<span>Atlas</span></a>
+      <a href="/where-can-i-retire/">Explore countries</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="page-title">
+      <p class="code" aria-hidden="true">404</p>
+      <h1 id="page-title">We couldn’t find that page</h1>
+      <p class="intro">The address may be outdated, or the page may have moved. Choose one of the destinations below to continue exploring RetireAtlas.</p>
+      <div class="actions">
+        <a class="button" href="/">Go to homepage</a>
+        <a class="button secondary" href="/where-can-i-retire/">Explore retirement destinations</a>
+        <a class="button secondary" href="/explore-retireatlas-free-tools/">Browse free planning tools</a>
+      </div>
+      <p class="help">Still need help? <a href="/contact/">Contact RetireAtlas</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">RetireAtlas · Independent retirement research and planning tools</div>
+  </footer>
+</body>
+</html>
