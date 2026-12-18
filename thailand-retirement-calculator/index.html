@@ -6,6 +6,9 @@
 <meta name="description" content="Estimate Thai Social Security old-age pension under Sections 33 and 39, review Section 40 coverage, and project personal retirement savings.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://myretireatlas.com/thailand-retirement-calculator/">
+<link rel="alternate" hreflang="en" href="https://myretireatlas.com/thailand-retirement-calculator/">
+<link rel="alternate" hreflang="th" href="https://myretireatlas.com/thailand-retirement-calculator/th/">
+<link rel="alternate" hreflang="x-default" href="https://myretireatlas.com/thailand-retirement-calculator/">
 <meta name="theme-color" content="#142b49">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RetireAtlas">
@@ -248,7 +251,7 @@ function applyLanguage(){
  const desc=currentLanguage==='th'?'ประมาณการบำนาญประกันสังคมมาตรา 33/39 เงินบำเหน็จชราภาพมาตรา 40 และเงินออมส่วนบุคคล โดยไม่รวมผลตอบแทนรายปีมาตรา 40':'Estimate Thai Social Security Sections 33/39 pension, Section 40 old-age lump sums and personal retirement savings; Section 40 estimates exclude annual returns.';
  document.querySelector('meta[name="description"]').content=desc;
 }
-languageSelect.addEventListener('change',applyLanguage);
+languageSelect.addEventListener('change',function(){if(languageSelect.value==='th'){window.location.href='th/';return;}applyLanguage();});
 
 const form=$('calcForm'),scheme=$('scheme'),error=$('error');
 const money=n=>'฿'+Math.round(n).toLocaleString('en-US');
