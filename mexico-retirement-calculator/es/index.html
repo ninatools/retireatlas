@@ -28,9 +28,56 @@
 <meta property="og:image" content="https://myretireatlas.com/retireatlas-social-preview.png">
 <meta name="twitter:image" content="https://myretireatlas.com/retireatlas-social-preview.png">
 <style data-batch-a-a11y>.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#172b4d;padding:10px 14px;z-index:1000;font-weight:800}.skip-link:focus{left:12px;top:12px;outline:3px solid #6d5ce7;outline-offset:2px}:focus-visible{outline:3px solid #8b7cff;outline-offset:3px}.breadcrumbs{max-width:1120px;margin:14px auto 0;padding:0 22px;font-size:15px;color:#657187}.breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.breadcrumbs li+li:before{content:"›";margin-right:8px;color:#98a2b3}.batch-cta{max-width:1000px;margin:28px auto;padding:22px;border:1px solid #e4e8f0;border-radius:16px;background:#f7f6ff}.batch-cta h2{margin-top:0}.batch-cta .cta-links{display:flex;flex-wrap:wrap;gap:12px}.batch-cta a{font-weight:800}</style>
-</head>
+<style data-taxonomy-2026-12-23>
+.ra-skip{position:absolute;left:-9999px;top:0;background:#fff;color:#172b4d;padding:10px 14px;z-index:1001;font-weight:800}
+.ra-skip:focus{left:12px;top:12px}
+.ra-header{background:#172b4d;color:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 2px 14px rgba(23,43,77,.18)}
+.ra-nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:20px}
+.ra-brand{color:#fff;font-size:25px;font-weight:850;letter-spacing:-.5px;text-decoration:none;white-space:nowrap}
+.ra-brand span{color:#b9adff}
+.ra-links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.ra-links a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:8px 11px;border-radius:9px}
+.ra-links a:hover{background:rgba(255,255,255,.13);text-decoration:none}
+.ra-links a[aria-current="page"]{background:#6d5ce7}
+.ra-cta{background:#6d5ce7!important}
+.ra-menu{display:none;margin-left:auto}
+.ra-menu summary{cursor:pointer;font-weight:800;padding:9px 14px;border:1px solid rgba(255,255,255,.45);border-radius:9px;list-style:none}
+.ra-menu summary::-webkit-details-marker{display:none}
+.ra-crumbs{max-width:1180px;margin:0 auto;padding:13px 22px 0;font-size:15px;color:#657187;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.ra-crumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ra-crumbs li+li:before{content:"›";margin-right:8px;color:#98a2b3}
+.ra-crumbs a{color:#6d5ce7;font-weight:700;text-decoration:none}
+.ra-footer{background:#172b4d;color:#dbe2f2;margin-top:56px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}
+.ra-footer-inner{max-width:1180px;margin:auto;padding:38px 22px 26px}
+.ra-footer-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:26px}
+.ra-footer h2{color:#fff;font-size:16px;margin:0 0 10px}
+.ra-footer ul{list-style:none;margin:0;padding:0}
+.ra-footer li{margin:6px 0}
+.ra-footer a{color:#dbe2f2;text-decoration:none;font-weight:600}
+.ra-footer a:hover{color:#fff;text-decoration:underline}
+.ra-footer-brand{color:#fff;font-size:24px;font-weight:850}
+.ra-footer-brand span{color:#b9adff}
+.ra-legal{border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:16px;color:#aeb9d4;font-size:14px}
+.ra-start{max-width:1120px;margin:30px auto 0}
+.ra-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ra-dir{max-width:1120px;margin:36px auto;padding:0 4px}
+.ra-dir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ra-dir-card{background:#fff;border:1px solid #e4e8f0;border-radius:16px;padding:22px}
+.ra-dir-card h3{margin:0 0 10px;color:#172b4d}
+.ra-dir-card ul{margin:0;padding-left:20px}
+.ra-dir-card li{margin:7px 0}
+@media(max-width:900px){.ra-footer-grid{grid-template-columns:repeat(2,1fr)}.ra-start-grid{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .ra-links{display:none}
+ .ra-menu{display:block}
+ .ra-menu .ra-links{display:flex;flex-direction:column;align-items:stretch;position:absolute;left:12px;right:12px;top:64px;background:#172b4d;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+ .ra-menu .ra-links a{padding:12px}
+ .ra-dir-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){.ra-footer-grid{grid-template-columns:1fr}.ra-nav{padding:12px 16px}.ra-crumbs{padding:12px 16px 0}}
+</style></head>
 <body>
-<header class="nav"><a class="brand" href="../../">Retire<span>Atlas</span></a><div class="nav-tools"><label class="language-label" for="languageSelect">Idioma</label><select id="languageSelect" aria-label="Seleccionar idioma"><option value="en">English</option><option value="es" selected>Español</option></select><a href="../../mexico/">← Volver a México</a></div></header>
+<a class="ra-skip" href="#main-content">Skip to main content</a><header class="ra-header"><div class="ra-nav"><a class="ra-brand" href="../../" aria-label="RetireAtlas home">Retire<span>Atlas</span></a><nav class="ra-links" aria-label="Main navigation"><a href="../../where-can-i-retire/">Destinations</a><a href="../../#calculators" aria-current="page">Calculators</a><a href="../../pension-rankings/">Pension Rankings</a><a href="../../guides/">Guides</a><a href="../../explore-retireatlas-free-tools/">Explore</a><a class="ra-cta" href="../../retirement-budget-by-city/">Check my budget</a></nav><details class="ra-menu"><summary aria-label="Open main menu">Menu</summary><nav class="ra-links" aria-label="Main navigation (mobile)"><a href="../../where-can-i-retire/">Destinations</a><a href="../../#calculators" aria-current="page">Calculators</a><a href="../../pension-rankings/">Pension Rankings</a><a href="../../guides/">Guides</a><a href="../../explore-retireatlas-free-tools/">Explore</a><a class="ra-cta" href="../../retirement-budget-by-city/">Check my budget</a></nav></details></div></header><nav class="ra-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../#calculators">Calculators</a></li><li><a href="../../mexico-retirement-calculator/">Calculadora de Jubilación en México</a></li><li aria-current="page">Calculadora de Jubilación en México</li></ol></nav>
 <main id="main-content" class="wrap">
 <section class="hero"><div class="eyebrow">Herramienta gratuita de planificación para el retiro · Datos de referencia de 2026</div><h1>Calculadora de Jubilación en México</h1><p>Consulte una estimación orientativa de su elegibilidad para la pensión del IMSS conforme a la Ley 73 o la Ley 97 y explore una proyección independiente de sus ahorros en la AFORE. Los resultados son estimaciones educativas en pesos mexicanos (MXN).</p></section>
 <div class="notice"><strong>Importante: esto no es una resolución de pensión del IMSS.</strong> Esta estimación independiente no puede verificar su expediente oficial del IMSS, la conservación de derechos, las semanas reconocidas, las interrupciones de cotización, el historial salarial, la elegibilidad de beneficiarios ni la resolución final de pensión. La Ley 73 utiliza un promedio simplificado de las últimas 250 semanas y una referencia orientativa de grupo salarial. Las proyecciones de la AFORE son escenarios; no representan rendimientos garantizados ni una pensión mensual garantizada. Confirme todas las cifras con el IMSS y su AFORE antes de tomar decisiones.</div>
@@ -113,7 +160,13 @@
 <li><a href="https://www.consar.gob.mx/gobmx/aplicativo/siset/CuadroInicial.aspx?md=72" target="_blank" rel="noopener">CONSAR — Comisiones de las SIEFORE Básicas, octubre de 2026</a></li>\n<li><a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf" target="_blank" rel="noopener">INEGI — UMA 2026</a></li>\n<li><a href="https://www.gob.mx/conasami/es/articulos/incremento-a-los-salarios-minimos-para-2026?idiom=es" target="_blank" rel="noopener">CONASAMI — General minimum wage 2026</a></li>
 </ul>
 </section>
-<footer class="footer">© RetireAtlas · Planifique con claridad. Prepárese con confianza. Información educativa general; no constituye asesoramiento financiero, fiscal ni jurídico.</footer>
+<footer class="ra-footer"><div class="ra-footer-inner"><div class="ra-footer-grid">
+<div><div class="ra-footer-brand">Retire<span>Atlas</span></div><p>Plan with clarity. Prepare with confidence.<br>Free destination guides, retirement calculators and pension research.</p><p><a href="../../explore-retireatlas-free-tools/">Explore everything →</a></p></div>
+<nav aria-label="Footer: destinations"><h2>Destinations</h2><ul><li><a href="../../where-can-i-retire/"><strong>Where can I retire?</strong></a></li><li><a href="../../malaysia/">Malaysia</a></li><li><a href="../../mexico/">Mexico</a></li><li><a href="../../panama/">Panama</a></li><li><a href="../../portugal/">Portugal</a></li><li><a href="../../spain/">Spain</a></li><li><a href="../../thailand/">Thailand</a></li><li><a href="../../united-kingdom/">United Kingdom</a></li><li><a href="../../united-states/">United States</a></li></ul></nav>
+<nav aria-label="Footer: calculators"><h2>Calculators</h2><ul><li><a href="../../retirement-budget-by-city/"><strong>Budget by City</strong></a></li><li><a href="../../australia-retirement-calculator/">Australia calculator</a></li><li><a href="../../canada-retirement-calculator/">Canada calculator</a></li><li><a href="../../france-retirement-calculator/">France calculator</a></li><li><a href="../../germany-retirement-calculator/">Germany calculator</a></li><li><a href="../../mexico-retirement-calculator/">Mexico calculator</a></li><li><a href="../../portugal-retirement-calculator/">Portugal calculator</a></li><li><a href="../../spain-retirement-calculator/">Spain calculator</a></li><li><a href="../../switzerland-retirement-calculator/">Switzerland calculator</a></li><li><a href="../../thailand-retirement-calculator/">Thailand calculator</a></li><li><a href="../../uk-retirement-calculator/">United Kingdom calculator</a></li><li><a href="../../us-retirement-calculator/">United States calculator</a></li></ul></nav>
+<nav aria-label="Footer: guides and rankings"><h2>Guides &amp; rankings</h2><ul><li><a href="../../guides/">All guides</a></li><li><a href="../../pension-rankings/">Pension Rankings</a></li><li><a href="../../guides/10-cities-retire-2000/">10 cities on $2,000/month</a></li><li><a href="../../guides/how-to-estimate-retirement-income/">Estimate retirement income</a></li><li><a href="../../guides/cost-of-living-comparison-checklist/">Cost-of-living checklist</a></li></ul></nav>
+<nav aria-label="Footer: company"><h2>RetireAtlas</h2><ul><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../privacy-policy/">Privacy Policy</a></li><li><a href="../../terms-of-use/">Terms of Use</a></li><li><a href="https://ninatools.com/">NinaTools (separate project)</a></li></ul></nav>
+</div><div class="ra-legal">© RetireAtlas · General educational information only — not financial, tax, legal, medical or immigration advice. Always verify current rules with the relevant official authorities.</div></div></footer>
 </main>
 <script src="../pension-guaranteed-table.js"></script>
 <script>
