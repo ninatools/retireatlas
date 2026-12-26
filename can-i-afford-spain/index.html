@@ -82,6 +82,7 @@
 <label>Who is moving<select id="people"><option value="1">One adult</option><option value="2" selected>Two adults</option></select></label>
 <label>City<select id="city"></select></label>
 <label>Flat size<select id="size"><option value="50">50 m²</option><option value="70" selected>70 m²</option><option value="90">90 m²</option></select></label>
+<label>Age<select id="age"><option value="130">About 60</option><option value="235" selected>65 to 69</option><option value="300">70 to 74</option></select></label>
 </div>
 <details><summary>Change the cost assumptions</summary>
 <div class="grid">
@@ -101,15 +102,16 @@
 <li>Rent is idealista's average advertised price per m² for November 2026 (<a href="https://www.idealista.com/sala-de-prensa/notas-de-prensa/2026/12/01/278251-el-precio-del-alquiler-en-espana-sube-un-6-interanual-durante-el-mes-de">idealista</a>). These are city-wide figures.</li>
 <li>Visa minimum: 400% of IPREM for the applicant plus 100% for each family member (<a href="https://exteriores.gob.es/Consulados/losangeles/en/ServiciosConsulares/Paginas/Consular/Visado-de-residencia-no-lucrativa.aspx">Spanish Consulate, Los Angeles</a>). IPREM is taken as €600 a month (<a href="https://www.costaluzlawyers.com/resources/iprem-non-lucrative-visa-2026/">Costaluz Lawyers</a>). This is not an official source, so confirm the current figure with your consulate.</li>
 <li>The visa requires private health insurance with no copayments or waiting periods, and does not allow remote work (same consulate page).</li>
-<li>Groceries, utilities, transport, insurance and leisure are planning assumptions that you can change. They are the same in every city.</li>
+<li>Health insurance is an indicative price per person for no-copayment plans: about €130 around age 60, €235 at 65 to 69 and €300 at 70 to 74 (<a href="https://www.spanishvisahealthinsurance.com/guides/health-insurance-spain-cost-guide/">age 60 guide</a>, <a href="https://healthinsuranceforspanishvisas.com/health-insurance-spain-over-65/">over-65 guide</a>). These come from commercial sites, one of which earns commission. Some insurers refuse new applicants over 65 or 70, so get a quote.</li>
+<li>Groceries, utilities, transport and leisure are planning assumptions that you can change. They are the same in every city.</li>
 </ul></ul>
 <p><small>General information only, not financial or immigration advice. Meeting the income minimum does not guarantee a visa. Rules can differ between consulates.</small></p>
 </main>
 <script>
-const R={Madrid:23.5,Barcelona:20.4,"Málaga":16.9,Valencia:16.6},D={1:{food:270,util:150,move:30,health:120,fun:220},2:{food:450,util:180,move:60,health:240,fun:350}};
+const R={Madrid:23.5,Barcelona:20.4,"Málaga":16.9,Valencia:16.6},D={1:{food:270,util:150,move:30,health:0,fun:220},2:{food:450,util:180,move:60,health:0,fun:350}};
 const $=id=>document.getElementById(id),eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
 for(const c in R)$('city').add(new Option(c));
-function defaults(){const d=D[$('people').value];for(const k in d)$(k).value=d[k]}
+function defaults(){const d=D[$('people').value];for(const k in d)$(k).value=d[k];$('health').value=$('age').value*$('people').value}
 function budget(c,own){const rent=own&&$('rent').value!==''?+$('rent').value:R[c]*$('size').value;
 return{rent,total:rent+['food','util','move','health','fun'].reduce((a,k)=>a+Math.max(0,+$(k).value||0),0)}}
 function run(){const inc=Math.max(0,+$('income').value||0),c=$('city').value,b=budget(c,true),min=$('people').value==='2'?3000:2400,gap=inc-b.total;
@@ -119,7 +121,7 @@ $('out').innerHTML='<h2>Your result for '+c+'</h2>'
 +v(gap>=0,gap>=0?`Covers the estimated budget, with ${eur(gap)} to spare`:`${eur(-gap)} a month short of the estimated budget`)
 +`<p>Estimated budget <strong>${eur(b.total)}</strong> a month: rent ${eur(b.rent)}, everything else ${eur(b.total-b.rent)}.</p>`;
 $('cities').innerHTML=Object.keys(R).map(n=>{const x=budget(n,false),g=inc-x.total;return`<tr><td>${n}</td><td>${eur(x.total)}</td><td style="color:var(--${g>=0?'ok':'no'})">${g>=0?'+':'−'}${eur(Math.abs(g))}</td></tr>`}).join('')}
-$('people').addEventListener('change',defaults);$('f').addEventListener('input',run);$('f').addEventListener('change',run);$('f').addEventListener('submit',e=>e.preventDefault());
+$('people').addEventListener('change',defaults);$('age').addEventListener('change',defaults);$('f').addEventListener('input',run);$('f').addEventListener('change',run);$('f').addEventListener('submit',e=>e.preventDefault());
 defaults();run();
 </script>
 <footer class="ra-footer"><div class="ra-footer-inner"><div class="ra-footer-grid">
