@@ -83,7 +83,7 @@
 <label>City<select id="city"></select></label>
 <label>Flat size<select id="size"><option value="50">50 m²</option><option value="70" selected>70 m²</option><option value="90">90 m²</option></select></label>
 <label>Applying for the visa in<select id="year"><option value="970" selected>2027 (approved rate)</option><option value="920">2026</option></select></label>
-<label>Age<select id="age"><option value="0">All under 65</option><option value="1">All 65 or over</option></select></label>
+<label>Age<select id="age"><option value="120">About 60</option><option value="150" selected>65 to 69</option><option value="200">70 to 74</option></select></label>
 </div>
 <details><summary>Change the cost assumptions</summary>
 <div class="grid">
@@ -101,18 +101,21 @@
 <ul>
 <li>Rent is the city-wide median €/m² for new leases, April to June 2026 (INE data, <a href="https://rendaok.com/rendas/">via RendaOK</a>). Advertised rents can be much higher.</li>
 <li>Transport passes are priced at Lisbon metropolitan rates, €40 or €20 at 65 and over (<a href="https://eco.sapo.pt/2025/12/18/preco-do-passe-navegante-sem-alteracoes-em-2026/">ECO</a>). Other cities are assumed to cost the same.</li>
-<li>Groceries, utilities, health insurance and leisure are planning assumptions that you can change. They are the same in every city.</li>
+<li>Private health insurance is a planning estimate per person: €120 a month at about 60, €150 at 65 to 69 and €200 at 70 to 74. It is based on DECO PROteste sample prices from 2024, which have since risen (<a href="https://dourados.pt/en/health-insurance">Dourados</a>, <a href="https://movingtoportugalguide.com/healthcare/health-insurance">Moving to Portugal Guide</a>). Plans differ widely, from under €50 for limited cover to over €300. Get a quote for your age.</li>
+<li>Many insurers stop accepting new members between 60 and 75, and most plans have waiting periods and exclude existing conditions (<a href="https://movingtoportugalguide.com/healthcare/health-insurance">details</a>).</li>
+<li>Groceries, utilities and leisure are planning assumptions that you can change. They are the same in every city.</li>
 <li>D7 minimum: the minimum wage for the first adult plus half for a second (<a href="https://www.vfsglobal.com/one-pager/portugal/uk/english/pdf/D7_CGMANCHESTER_CHECKLIST_EN.pdf">VFS Global</a>). 2027 uses the approved €970 (<a href="https://www.portugalresident.com/portugal-approves-minimum-wage-increase-970-euros-2027/">Portugal Resident</a>).</li>
 </ul>
 <p><small>General information only, not financial or immigration advice. Meeting the income minimum does not guarantee a visa. Some consulates also ask for savings.</small></p>
 </main>
 <script>
-const R={Lisbon:17.79,Porto:14.66,Funchal:14.49,Coimbra:9.77,Braga:9.05},D={1:{food:270,util:150,health:75,fun:220},2:{food:450,util:180,health:150,fun:350}};
+const R={Lisbon:17.79,Porto:14.66,Funchal:14.49,Coimbra:9.77,Braga:9.05},D={1:{food:270,util:150,health:0,fun:220},2:{food:450,util:180,health:0,fun:350}};
 const $=id=>document.getElementById(id),eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
 for(const c in R)$('city').add(new Option(c));
-function defaults(){const d=D[$('people').value];for(const k in d)$(k).value=d[k]}
+function health(){$('health').value=$('age').value*$('people').value}
+function defaults(){const d=D[$('people').value];for(const k in d)$(k).value=d[k];health()}
 function budget(c,own){const n=+$('people').value,rent=own&&$('rent').value!==''?+$('rent').value:R[c]*$('size').value;
-const t=n*($('age').value==='1'?20:40);return{rent,t,total:rent+t+['food','util','health','fun'].reduce((a,k)=>a+Math.max(0,+$(k).value||0),0)}}
+const t=n*($('age').value==='120'?40:20);return{rent,t,total:rent+t+['food','util','health','fun'].reduce((a,k)=>a+Math.max(0,+$(k).value||0),0)}}
 function run(){const inc=Math.max(0,+$('income').value||0),c=$('city').value,b=budget(c,true),min=$('year').value*($('people').value==='2'?1.5:1),gap=inc-b.total;
 const v=(ok,t)=>`<div class="v ${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</div>`;
 $('out').innerHTML='<h2>Your result for '+c+'</h2>'
@@ -120,7 +123,7 @@ $('out').innerHTML='<h2>Your result for '+c+'</h2>'
 +v(gap>=0,gap>=0?`Covers the estimated budget, with ${eur(gap)} to spare`:`${eur(-gap)} a month short of the estimated budget`)
 +`<p>Estimated budget <strong>${eur(b.total)}</strong> a month: rent ${eur(b.rent)}, transport ${eur(b.t)}, everything else ${eur(b.total-b.rent-b.t)}.</p>`;
 $('cities').innerHTML=Object.keys(R).map(n=>{const x=budget(n,false),g=inc-x.total;return`<tr><td>${n}</td><td>${eur(x.total)}</td><td style="color:var(--${g>=0?'ok':'no'})">${g>=0?'+':'−'}${eur(Math.abs(g))}</td></tr>`}).join('')}
-$('people').addEventListener('change',defaults);$('f').addEventListener('input',run);$('f').addEventListener('change',run);$('f').addEventListener('submit',e=>e.preventDefault());
+$('people').addEventListener('change',defaults);$('age').addEventListener('change',health);$('f').addEventListener('input',run);$('f').addEventListener('change',run);$('f').addEventListener('submit',e=>e.preventDefault());
 defaults();run();
 </script>
 <footer class="ra-footer"><div class="ra-footer-inner"><div class="ra-footer-grid">
