@@ -257,7 +257,7 @@
         (Math.round(r.rateUsed * 10000) / 10000) + ' ' + esc(r.currency) + (r.rateIsIndicative ? ' (indicative rate — check today\u2019s rate; the official test is in ' + esc(r.currency) + ')' : ' (rate you entered)') + '.</p>';
     }
     html += '<p class="vc-next">Next steps: <a href="' + esc(r.hub) + '">' + esc(r.hubLabel) + '</a> · ' +
-      '<a href="../retirement-budget-by-city/">Budget by City</a> · <a href="../guides/10-cities-retire-2000/">Free guide: 10 cities on $2,000/month</a> · ' +
+      '<a href="../retirement-budget-by-city/">Budget by City</a> · <a href="../guides/10-cities-retire-2000/">Free guide: Retire on $2,500 a month</a> · ' +
       '<a href="../methodology/">How we check figures</a></p>';
     html += '<p class="vc-disclaimer">Educational information only — not immigration, legal, financial or tax advice, and not a guarantee that any visa or pass will be granted. Insurance, health, criminal-record, housing, tax and officer discretion also apply. Always confirm current rules with the official authority before applying or moving money.</p>';
     $('vc-result').innerHTML = html;
