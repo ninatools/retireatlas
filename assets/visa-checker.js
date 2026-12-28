@@ -4,7 +4,7 @@
 (function (global) {
   'use strict';
 
-  var CHECKED = '23 December 2026';
+  var CHECKED = '28 December 2026';
 
   /* Indicative conversion only, matching the simple rates already used by
      RetireAtlas Budget by City (USD base). The official test is always in
@@ -16,10 +16,10 @@
       country: 'Portugal', name: 'Portugal — D7 passive-income residence visa',
       currency: 'EUR', symbol: '€', kind: 'monthly-means',
       hub: '../portugal/', hubLabel: 'Portugal country guide',
-      sourceLabel: 'Portugal Ministry of Foreign Affairs — Means of subsistence (2026 minimum wage €920, PCM Regulatory Decree 139/2025)',
+      sourceLabel: 'Portugal Ministry of Foreign Affairs — Means of subsistence scale; 2027 €970 approved by Council of Ministers 16 Dec 2026, pending Diário da República publication',
       sourceUrl: 'https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/means-of-subsistence',
       notes: [
-        'Official scale: first adult 100% of the 2026 minimum monthly wage (€920, net of social-security deductions), each additional adult 50% (€460), each child under 18 or dependent adult child 30% (€276).',
+        'Official scale (MNE): first adult 100% of the minimum monthly wage, each additional adult 50%, each child under 18 or dependent adult child 30%. This result uses the application year you selected: 2026 = €920 in force; 2027 = €970 approved 16 December 2026, subject to official publication in the Diário da República and entry into force — confirm with the consulate.',
         'The D7 is for retirees and people living on their own (passive) income. How a consulate tests the evidence — pension letters, bank statements, funds available in Portugal — varies; confirm with the consulate that will take your application.',
         'Savings are shown below only as “months of cover” at the threshold. That is our arithmetic, not an official savings route.'
       ]
@@ -137,7 +137,10 @@
       r.warnings.push('This route requires age ' + route.minAge + ' or over; the age entered (' + age + ') is below that.');
     }
     if (route.kind === 'monthly-means') { /* Portugal D7 */
-      var req = 920 * (1 + 0.5 * (adults - 1) + 0.3 * children);
+      var d7Year = String(input.d7Year) === '2027' ? 2027 : 2026;
+      var wage = d7Year === 2027 ? 970 : 920;
+      r.d7Year = d7Year; r.d7Wage = wage;
+      var req = wage * (1 + 0.5 * (adults - 1) + 0.3 * children);
       r.requiredMonthly = req; r.requiredAnnual = req * 12;
       r.incomeDiff = income - req;
       r.savingsMonthsCover = req > 0 ? savings / req : 0;
@@ -234,7 +237,7 @@
     var input = {
       route: $('vc-route').value, adults: $('vc-adults').value, children: $('vc-children').value,
       age: $('vc-age').value, monthlyIncome: $('vc-income').value, savings: $('vc-savings').value,
-      inputCurrency: $('vc-currency').value, rate: $('vc-rate').value
+      inputCurrency: $('vc-currency').value, rate: $('vc-rate').value, d7Year: $('vc-d7-year') ? $('vc-d7-year').value : '2026'
     };
     var r = check(input);
     var badge = r.status === 'meets' ? ['Meets the published money threshold', 'ok']
