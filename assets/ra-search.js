@@ -155,3 +155,14 @@
     if (count) count.textContent = INDEX.length;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* Load GA4 consent (privacy-first; Google tag loads only after Accept). */
+(function () {
+  var current = document.currentScript;
+  if (!current || !current.src || document.querySelector('script[data-ra-ga4-consent]')) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = new URL('ga4-consent.js', current.src).href;
+  s.setAttribute('data-ra-ga4-consent', '1');
+  document.head.appendChild(s);
+})();
