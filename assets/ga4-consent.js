@@ -34,7 +34,14 @@
 
   var loaded = false;
   function loadGoogleTag() {
-    if (loaded || document.querySelector('script[data-ra-ga4]')) return;
+    window['ga-disable-' + MEASUREMENT_ID] = false;
+    if (loaded || document.querySelector('script[data-ra-ga4]')) {
+      gtag('consent', 'update', {
+        analytics_storage: 'granted', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      return;
+    }
     loaded = true;
     gtag('consent', 'update', {
       analytics_storage: 'granted',
@@ -55,6 +62,23 @@
     document.head.appendChild(s);
   }
 
+  function disableAnalytics() {
+    /* Withdrawal: stop GA sending hits and drop its cookies. */
+    window['ga-disable-' + MEASUREMENT_ID] = true;
+    gtag('consent', 'update', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    var host = window.location && window.location.hostname;
+    (document.cookie || '').split(';').forEach(function (pair) {
+      var name = pair.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        if (host) document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + host;
+      }
+    });
+  }
+
   function removeBanner() {
     var el = document.getElementById('ra-consent-banner');
     if (el) el.remove();
@@ -62,7 +86,8 @@
 
   function showBanner() {
     if (document.getElementById('ra-consent-banner')) return;
-    var style = document.createElement('style');
+    var style = document.getElementById('ra-consent-style') || document.createElement('style');
+    style.id = 'ra-consent-style';
     style.textContent =
       '#ra-consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:10000;max-width:760px;margin:auto;background:#172b4d;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 18px 45px rgba(0,0,0,.35);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}' +
       '#ra-consent-banner p{margin:0 0 14px;font-size:16px;line-height:1.55}' +
@@ -102,16 +127,13 @@
     });
     rejectBtn.addEventListener('click', function () {
       saveChoice('denied');
-      gtag('consent', 'update', {
-        analytics_storage: 'denied', ad_storage: 'denied',
-        ad_user_data: 'denied', ad_personalization: 'denied'
-      });
+      disableAnalytics();
       removeBanner();
     });
   }
 
   function addCookieChoicesLink() {
-    var legal = document.querySelector('.ra-legal');
+    var legal = document.querySelector('.ra-legal') || document.querySelector('footer');
     if (!legal || document.getElementById('ra-cookie-choices')) return;
     var sep = document.createTextNode(' · ');
     var link = document.createElement('a');
