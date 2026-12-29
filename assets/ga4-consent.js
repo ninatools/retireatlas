@@ -1,6 +1,13 @@
-/* RetireAtlas GA4 with privacy-first consent.
-   Google tag is NOT loaded until the visitor accepts analytics.
-   Advertising storage/personalisation stay denied always. */
+/* RetireAtlas GA4 with privacy-first consent + Google CMP coexistence.
+   - Google tag is NOT loaded until analytics consent is granted.
+   - Outside EEA/UK/Switzerland (no CMP signal): our own banner asks
+     analytics only; advertising consent stays denied by default.
+   - When a Google-certified CMP is present (TCF __tcfapi / Funding
+     Choices googlefc, shown by Google in EEA/UK/Switzerland), the CMP
+     is the single consent surface: our banner stays hidden and this
+     script never sets advertising consent itself — the CMP's Consent
+     Mode integration owns ad_storage/ad_user_data/ad_personalization.
+   - This script only ever updates analytics_storage. */
 (function () {
   'use strict';
   var MEASUREMENT_ID = 'G-4JE3RSEHLG';
@@ -36,19 +43,11 @@
   function loadGoogleTag() {
     window['ga-disable-' + MEASUREMENT_ID] = false;
     if (loaded || document.querySelector('script[data-ra-ga4]')) {
-      gtag('consent', 'update', {
-        analytics_storage: 'granted', ad_storage: 'denied',
-        ad_user_data: 'denied', ad_personalization: 'denied'
-      });
+      gtag('consent', 'update', { analytics_storage: 'granted' });
       return;
     }
     loaded = true;
-    gtag('consent', 'update', {
-      analytics_storage: 'granted',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
-    });
+    gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', MEASUREMENT_ID, {
       anonymize_ip: true,
@@ -65,10 +64,7 @@
   function disableAnalytics() {
     /* Withdrawal: stop GA sending hits and drop its cookies. */
     window['ga-disable-' + MEASUREMENT_ID] = true;
-    gtag('consent', 'update', {
-      analytics_storage: 'denied', ad_storage: 'denied',
-      ad_user_data: 'denied', ad_personalization: 'denied'
-    });
+    gtag('consent', 'update', { analytics_storage: 'denied' });
     var host = window.location && window.location.hostname;
     (document.cookie || '').split(';').forEach(function (pair) {
       var name = pair.split('=')[0].trim();
@@ -104,7 +100,7 @@
     var text = document.createElement('p');
     text.innerHTML =
       '<strong>Help us improve RetireAtlas?</strong> With your permission, Google Analytics measures visits and page use. ' +
-      'Advertising and ad personalisation stay off. You can reject and still use every tool. ' +
+      'This banner covers analytics only and does not enable advertising. You can reject and still use every tool. ' +
       '<a href="/privacy-policy/">Privacy Policy</a>';
     var actions = document.createElement('div');
     actions.className = 'ra-consent-actions';
@@ -132,6 +128,79 @@
     });
   }
 
+
+  /* ---- Google CMP (TCF / Funding Choices) coexistence ---- */
+  var cmpPresent = false;      // CMP script detected on page
+  var cmpApplies = null;       // true = EEA/UK/CH, false = not, null = unknown yet
+  var cmpAnalytics = null;     // analytics consent from CMP, if known
+
+  function detectCmp() {
+    return typeof window.__tcfapi === 'function' ||
+           typeof window.googlefc !== 'undefined';
+  }
+
+  function applyCmpAnalytics(granted) {
+    cmpAnalytics = granted;
+    removeBanner();
+    if (granted) loadGoogleTag();
+    else disableAnalytics();
+  }
+
+  function onTcData(tcData, success) {
+    if (!success || !tcData) return;
+    cmpPresent = true;
+    if (tcData.gdprApplies === false) {
+      cmpApplies = false;
+      initOwnBanner();
+      return;
+    }
+    if (tcData.gdprApplies === true) {
+      cmpApplies = true;
+      removeBanner(); // CMP is the only consent surface here
+      var purposes = tcData.purpose && tcData.purpose.consents;
+      /* TCF Purpose 1 = store/access information on a device. Google
+         Consent Mode (configured in the CMP) maps purposes to
+         analytics_storage; we mirror Purpose 1 only to decide whether
+         loading the GA tag is permitted at all. */
+      if (purposes && typeof purposes[1] === 'boolean' &&
+          (tcData.eventStatus === 'useractioncomplete' ||
+           tcData.eventStatus === 'tcloaded')) {
+        applyCmpAnalytics(purposes[1]);
+      }
+    }
+  }
+
+  function watchCmp() {
+    if (typeof window.__tcfapi === 'function') {
+      cmpPresent = true;
+      try {
+        window.__tcfapi('addEventListener', 2, onTcData);
+      } catch (e) { /* fall through to own banner only if CMP absent */ }
+      return true;
+    }
+    if (typeof window.googlefc !== 'undefined') {
+      cmpPresent = true;
+      cmpApplies = true; // Funding Choices message targets EEA/UK/CH
+      removeBanner();
+      return true;
+    }
+    return false;
+  }
+
+  function showCmpNotice() {
+    /* Footer fallback when the CMP cannot be reopened from here:
+       explain instead of a dead link, and still offer analytics off. */
+    if (document.getElementById('ra-consent-banner')) return;
+    showBanner();
+    var p = document.querySelector('#ra-consent-banner p');
+    if (p) p.innerHTML =
+      '<strong>Cookie choices.</strong> Advertising choices for visitors ' +
+      'in the EEA, UK and Switzerland are managed in the Google consent ' +
+      'message. Here you can change analytics only; rejecting stops ' +
+      'Google Analytics on this site. ' +
+      '<a href="/privacy-policy/">Privacy Policy</a>';
+  }
+
   function addCookieChoicesLink() {
     var legal = document.querySelector('.ra-legal') || document.querySelector('footer');
     if (!legal || document.getElementById('ra-cookie-choices')) return;
@@ -143,6 +212,15 @@
     link.style.color = '#cfc7ff';
     link.addEventListener('click', function (ev) {
       ev.preventDefault();
+      if (cmpApplies === true || (cmpPresent && cmpApplies !== false)) {
+        if (window.googlefc &&
+            typeof window.googlefc.showRevocationMessage === 'function') {
+          window.googlefc.showRevocationMessage();
+          return;
+        }
+        showCmpNotice();
+        return;
+      }
       try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       showBanner();
     });
@@ -150,11 +228,24 @@
     legal.appendChild(link);
   }
 
-  function init() {
-    addCookieChoicesLink();
+  var ownBannerInit = false;
+  function initOwnBanner() {
+    if (ownBannerInit) return;
+    ownBannerInit = true;
     var choice = storedChoice();
     if (choice === 'granted') loadGoogleTag();
     else if (choice !== 'denied') showBanner();
+  }
+
+  function init() {
+    addCookieChoicesLink();
+    if (watchCmp()) {
+      /* CMP present: wait for its signal; never stack our banner.
+         Safety: if no TCF answer arrives, analytics stays off and
+         no banner is shown rather than asking twice. */
+      return;
+    }
+    initOwnBanner();
   }
 
   if (document.readyState === 'loading') {
